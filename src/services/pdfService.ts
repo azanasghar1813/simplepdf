@@ -4,6 +4,7 @@ import JSZip from 'jszip';
 declare global {
   interface Window {
     pdfjsLib?: {
+      GlobalWorkerOptions: { workerSrc: string };
       getDocument: (params: { data: ArrayBuffer }) => {
         promise: Promise<{
           getPage: (pageNum: number) => Promise<{
@@ -19,6 +20,30 @@ declare global {
       };
     };
   }
+}
+
+let pdfJsLoadPromise: Promise<void> | null = null;
+
+function ensurePdfJsLoaded(): Promise<void> {
+  if (window.pdfjsLib) return Promise.resolve();
+  if (pdfJsLoadPromise) return pdfJsLoadPromise;
+
+  pdfJsLoadPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    script.async = true;
+    script.onload = () => {
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+      resolve();
+    };
+    script.onerror = () => reject(new Error('Failed to load PDF.js'));
+    document.head.appendChild(script);
+  });
+
+  return pdfJsLoadPromise;
 }
 
 /**
@@ -151,9 +176,9 @@ export async function renderPdfThumbnail(
   file: File,
   pageNum: number = 1
 ): Promise<string> {
-  if (!window.pdfjsLib) return '';
-
   try {
+    await ensurePdfJsLoaded();
+    if (!window.pdfjsLib) return '';
     const arrayBuffer = await file.arrayBuffer();
     const loadingTask = window.pdfjsLib.getDocument({ data: arrayBuffer });
     const pdfDoc = await loadingTask.promise;

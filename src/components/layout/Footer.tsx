@@ -28,9 +28,9 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onNavigate }) => {
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
               {t.footerToolsHeading}
-            </h3>
+            </h2>
             <ul className="space-y-2 text-xs text-slate-600">
               <li>
                 <button
@@ -52,9 +52,9 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onNavigate }) => {
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
               {t.footerLegalHeading}
-            </h3>
+            </h2>
             <ul className="grid grid-cols-2 gap-2 text-xs text-slate-600">
               <li>
                 <button
