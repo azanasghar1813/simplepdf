@@ -1,0 +1,16 @@
+{
+  "name": "SimplePDF — Merge & Split PDF Tools",
+  "short_name": "SimplePDF",
+  "description": "Free, private, in-browser Merge PDF and Split PDF tools with zero server uploads.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#e11d48",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
