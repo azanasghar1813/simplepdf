@@ -2,6 +2,9 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ToolMeta, UploadedFileItem, ProcessingResult } from '../../types';
 import { TOOLS } from '../../data/tools';
 import { Icon } from '../common/Icon';
+import { getTranslations } from '../../i18n/translations';
+import { isRTL } from '../../i18n/languages';
+import { formatLocalizedPath } from '../../utils/url';
 import {
   mergePdfFiles,
   splitPdfFile,
@@ -30,10 +33,15 @@ import {
 
 interface ToolWorkspaceProps {
   tool: ToolMeta;
+  currentLang: string;
   onNavigate: (path: string) => void;
 }
 
-export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }) => {
+export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang, onNavigate }) => {
+  const t = getTranslations(currentLang);
+  const rtl = isRTL(currentLang);
+  const localizedTool = tool.id === 'merge-pdf' ? t.mergeTool : t.splitTool;
+
   const [files, setFiles] = useState<UploadedFileItem[]>([]);
   const [isDragging, setIsDragging] = useState(false);
   const [status, setStatus] = useState<'idle' | 'processing' | 'completed' | 'error'>('idle');
@@ -192,10 +200,10 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
 
       if (tool.id === 'merge-pdf') {
         if (files.length < 2) {
-          throw new Error('Please add at least 2 PDF files to merge.');
+          throw new Error(t.addMoreHint);
         }
         setProgress(60);
-        setProgressMsg('Combining PDF pages in your selected order...');
+        setProgressMsg('Combining PDF pages...');
         const bytes = await mergePdfFiles(files.map((f) => f.file));
         outputBlob = new Blob([bytes.buffer as ArrayBuffer], { type: 'application/pdf' });
         outputName = 'SimplePDF_merged.pdf';
@@ -236,7 +244,14 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
     }
   };
 
-  const otherTool = TOOLS.find((t) => t.id !== tool.id);
+  const otherTool = TOOLS.find((item) => item.id !== tool.id);
+  const otherToolName = otherTool
+    ? otherTool.id === 'merge-pdf'
+      ? t.mergeTool.name
+      : t.splitTool.name
+    : '';
+  const BackArrow = rtl ? ArrowRight : ArrowLeft;
+  const NextArrow = rtl ? ArrowLeft : ArrowRight;
 
   return (
     <div className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
@@ -245,20 +260,22 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <button
-              onClick={() => onNavigate('/')}
+              onClick={() => onNavigate(formatLocalizedPath('/', currentLang))}
               className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-brand-600 transition-colors"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Home</span>
+              <BackArrow className="w-3.5 h-3.5" />
+              <span>{t.backToHome}</span>
             </button>
 
             {otherTool && (
               <button
-                onClick={() => onNavigate(otherTool.path)}
+                onClick={() => onNavigate(formatLocalizedPath(otherTool.path, currentLang))}
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:text-brand-700 transition-colors"
               >
-                <span>Switch to {otherTool.name}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>
+                  {t.switchTo} {otherToolName}
+                </span>
+                <NextArrow className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
@@ -267,9 +284,11 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
             <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 mb-1">
               <Icon name={tool.icon} className="w-7 h-7" />
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900">{tool.name}</h1>
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
+              {localizedTool.name}
+            </h1>
             <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
-              {tool.longDescription}
+              {localizedTool.longDescription}
             </p>
           </div>
         </div>
@@ -315,16 +334,14 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
 
               <div className="space-y-1">
                 <span className="inline-block px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm sm:text-base shadow-md shadow-brand-500/20 transition-all">
-                  Select {tool.id === 'merge-pdf' ? 'PDF Files' : 'a PDF File'}
+                  {tool.id === 'merge-pdf' ? t.selectPdfFiles : t.selectSinglePdf}
                 </span>
                 <p className="text-xs sm:text-sm text-slate-500 pt-2">
-                  or drag and drop your {tool.id === 'merge-pdf' ? 'files' : 'file'} here
+                  {tool.id === 'merge-pdf' ? t.dragDropFiles : t.dragDropFile}
                 </p>
               </div>
 
-              <div className="text-[11px] text-slate-400 font-medium">
-                Supported format: .pdf • Max size: {tool.maxFileSizeFreeMB}MB per file • 100% Private
-              </div>
+              <div className="text-[11px] text-slate-400 font-medium">{t.supportedFormat}</div>
             </div>
           )}
 
@@ -334,10 +351,10 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
               <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
                 <div className="flex items-center gap-2">
                   <span className="font-bold text-slate-900 text-base">
-                    Selected {files.length === 1 ? 'File' : `Files (${files.length})`}
+                    {files.length === 1 ? t.selectedFile : `${t.selectedFiles} (${files.length})`}
                   </span>
                   <span className="text-xs font-semibold text-slate-500">
-                    Total: {formatSize(files.reduce((a, b) => a + b.size, 0))}
+                    {t.totalLabel}: {formatSize(files.reduce((a, b) => a + b.size, 0))}
                   </span>
                 </div>
 
@@ -352,13 +369,14 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
                         className="hidden"
                         onChange={(e) => {
                           if (e.target.files) handleAddFiles(e.target.files);
+                          e.target.value = '';
                         }}
                       />
                       <button
                         onClick={() => fileInputRef.current?.click()}
                         className="text-xs font-bold text-brand-600 hover:text-brand-700 px-3 py-1.5 rounded-lg border border-brand-200 hover:bg-rose-50"
                       >
-                        + Add More
+                        {t.addMore}
                       </button>
                     </>
                   )}
@@ -366,7 +384,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
                     onClick={handleReset}
                     className="text-xs font-semibold text-slate-400 hover:text-red-600 px-2 py-1.5"
                   >
-                    Clear All
+                    {t.clearAll}
                   </button>
                 </div>
               </div>
@@ -396,9 +414,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
                         </div>
                         <div className="text-[11px] text-slate-400 mt-0.5 flex items-center gap-2">
                           <span>{formatSize(item.size)}</span>
-                          {item.pageCount !== undefined && (
-                            <span>• {item.pageCount} page{item.pageCount === 1 ? '' : 's'}</span>
-                          )}
+                          {item.pageCount !== undefined && <span>• {item.pageCount} p.</span>}
                         </div>
                       </div>
                     </div>
@@ -449,7 +465,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      Extract Custom Range (Single PDF)
+                      {t.extractCustomRange}
                     </button>
                     <button
                       type="button"
@@ -460,15 +476,17 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      Split Every Page (ZIP Archive)
+                      {t.splitEveryPageZip}
                     </button>
                   </div>
 
                   {splitMode === 'range' ? (
                     <div className="space-y-1.5">
                       <label htmlFor="split-range-input" className="block text-xs font-bold text-slate-700">
-                        Pages to Extract (e.g. 1-3, 5, 8)
-                        {files[0]?.pageCount ? ` — Total pages: ${files[0].pageCount}` : ''}
+                        {t.pagesToExtractLabel}
+                        {files[0]?.pageCount
+                          ? ` — ${t.totalPagesLabel}: ${files[0].pageCount}`
+                          : ''}
                       </label>
                       <input
                         id="split-range-input"
@@ -480,9 +498,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
                       />
                     </div>
                   ) : (
-                    <p className="text-xs text-slate-600">
-                      Every page{files[0]?.pageCount ? ` (${files[0].pageCount} pages)` : ''} will be saved as an individual PDF file inside a single downloadable ZIP archive.
-                    </p>
+                    <p className="text-xs text-slate-600">{t.splitAllHint}</p>
                   )}
                 </div>
               )}
@@ -490,7 +506,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
               {/* Merge Helper Hint */}
               {tool.id === 'merge-pdf' && files.length < 2 && (
                 <p className="text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
-                  Add at least one more PDF file to merge.
+                  {t.addMoreHint}
                 </p>
               )}
 
@@ -498,7 +514,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-1.5 text-xs text-slate-500">
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                  <span>Processed locally in your browser — zero server uploads</span>
+                  <span>{t.processedLocally}</span>
                 </div>
 
                 <button
@@ -507,7 +523,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
                   className="px-7 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold text-sm sm:text-base shadow-md shadow-brand-500/20 transition-all flex items-center justify-center gap-2 active:scale-95"
                 >
                   <Icon name={tool.icon} className="w-5 h-5" />
-                  <span>{tool.name}</span>
+                  <span>{localizedTool.name}</span>
                 </button>
               </div>
             </div>
@@ -521,9 +537,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
               </div>
 
               <div className="space-y-2">
-                <h2 className="text-2xl font-extrabold text-slate-900">
-                  Processing Your Document...
-                </h2>
+                <h2 className="text-2xl font-extrabold text-slate-900">{t.processingTitle}</h2>
                 <p className="text-sm text-slate-500 max-w-md mx-auto">{progressMsg}</p>
               </div>
 
@@ -548,7 +562,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
 
               <div className="space-y-1.5">
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                  Your File is Ready!
+                  {t.readyTitle}
                 </h2>
                 <p className="text-sm text-slate-500">
                   {result.fileName} • {formatSize(result.fileSize)}
@@ -562,7 +576,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-base shadow-md shadow-brand-500/20 transition-all"
                 >
                   <Download className="w-5 h-5" />
-                  <span>Download {result.fileName.endsWith('.zip') ? 'ZIP' : 'PDF'}</span>
+                  <span>{result.fileName.endsWith('.zip') ? t.downloadZip : t.downloadPdf}</span>
                 </a>
 
                 <button
@@ -570,7 +584,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
                   className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors"
                 >
                   <Sparkles className="w-4 h-4" />
-                  <span>Process Another File</span>
+                  <span>{t.processAnother}</span>
                 </button>
               </div>
             </div>
@@ -584,7 +598,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
               </div>
 
               <div className="space-y-1.5">
-                <h2 className="text-xl font-extrabold text-slate-900">Something went wrong</h2>
+                <h2 className="text-xl font-extrabold text-slate-900">{t.errorTitle}</h2>
                 <p className="text-sm text-red-600 max-w-md mx-auto">{errorMessage}</p>
               </div>
 
@@ -592,28 +606,26 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
                 onClick={handleReset}
                 className="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors"
               >
-                Try Again
+                {t.tryAgain}
               </button>
             </div>
           )}
         </div>
 
         {/* SEO & Educational Guide Section */}
-        <section aria-label={`${tool.name} Guide`} className="space-y-8">
+        <section aria-label={`${localizedTool.name} Guide`} className="space-y-8">
           <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-4">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
-              What Does {tool.name} Do?
-            </h2>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">{t.whatDoesItDo}</h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              {tool.whatItDoes}
+              {localizedTool.whatItDoes}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 space-y-4">
-              <h2 className="text-lg font-extrabold text-slate-900">How to Use {tool.name}</h2>
+              <h2 className="text-lg font-extrabold text-slate-900">{t.howToUse}</h2>
               <ol className="space-y-3">
-                {tool.howToSteps.map((step, idx) => (
+                {localizedTool.howToSteps.map((step, idx) => (
                   <li key={idx} className="flex items-start gap-3 text-sm text-slate-600">
                     <span className="w-6 h-6 rounded-full bg-brand-50 text-brand-600 font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
                       {idx + 1}
@@ -625,9 +637,9 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
             </div>
 
             <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 space-y-4">
-              <h2 className="text-lg font-extrabold text-slate-900">Key Features</h2>
+              <h2 className="text-lg font-extrabold text-slate-900">{t.keyFeatures}</h2>
               <ul className="space-y-3">
-                {tool.features.map((feature, idx) => (
+                {localizedTool.features.map((feature, idx) => (
                   <li key={idx} className="flex items-start gap-2.5 text-sm text-slate-600">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
                     <span>{feature}</span>
@@ -638,9 +650,9 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
           </div>
 
           <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-4">
-            <h2 className="text-lg font-extrabold text-slate-900">Common Use Cases</h2>
+            <h2 className="text-lg font-extrabold text-slate-900">{t.commonUseCases}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {tool.useCases.map((useCase, idx) => (
+              {localizedTool.useCases.map((useCase, idx) => (
                 <div
                   key={idx}
                   className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-xs sm:text-sm text-slate-600 leading-relaxed"
@@ -655,23 +667,18 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, onNavigate }
           <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-5">
             <div className="flex items-center gap-2">
               <HelpCircle className="w-5 h-5 text-brand-600" />
-              <h2 className="text-xl font-extrabold text-slate-900">
-                Frequently Asked Questions
-              </h2>
+              <h2 className="text-xl font-extrabold text-slate-900">{t.faqHeading}</h2>
             </div>
 
             <div className="space-y-3">
-              {tool.faqs.map((faq, idx) => {
+              {localizedTool.faqs.map((faq, idx) => {
                 const isOpen = openFaqIndex === idx;
                 return (
-                  <div
-                    key={idx}
-                    className="border border-slate-200 rounded-2xl overflow-hidden"
-                  >
+                  <div key={idx} className="border border-slate-200 rounded-2xl overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 bg-slate-50/60 hover:bg-slate-50 transition-colors"
+                      className={`w-full px-5 py-4 ${rtl ? 'text-right' : 'text-left'} flex items-center justify-between gap-4 bg-slate-50/60 hover:bg-slate-50 transition-colors`}
                     >
                       <span className="font-bold text-sm text-slate-900">{faq.question}</span>
                       <ChevronDown

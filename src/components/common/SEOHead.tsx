@@ -1,6 +1,9 @@
 import { useEffect } from 'react';
 import { ToolMeta } from '../../types';
 import { SITE_CONFIG } from '../../config/site';
+import { getTranslations } from '../../i18n/translations';
+import { isRTL, ALL_LANGUAGES } from '../../i18n/languages';
+import { parsePath, getHreflangLinks, formatLocalizedPath } from '../../utils/url';
 
 interface PageMeta {
   title: string;
@@ -10,12 +13,6 @@ interface PageMeta {
 }
 
 const STATIC_PAGE_META: Record<string, PageMeta> = {
-  '/': {
-    title: 'SimplePDF — Merge & Split PDF Online Free (100% Private)',
-    description: SITE_CONFIG.description,
-    keywords: SITE_CONFIG.keywords,
-    path: '/',
-  },
   '/about': {
     title: 'About SimplePDF — Private In-Browser PDF Tools',
     description:
@@ -39,8 +36,7 @@ const STATIC_PAGE_META: Record<string, PageMeta> = {
   },
   '/terms': {
     title: 'Terms of Service — SimplePDF',
-    description:
-      'Review the Terms of Service for using SimplePDF Merge PDF and Split PDF tools.',
+    description: 'Review the Terms of Service for using SimplePDF Merge PDF and Split PDF tools.',
     keywords: ['simplepdf terms of service', 'terms and conditions'],
     path: '/terms',
   },
@@ -87,24 +83,49 @@ interface SEOHeadProps {
 
 export const SEOHead: React.FC<SEOHeadProps> = ({ tool, currentPath }) => {
   useEffect(() => {
-    const isKnownStatic = currentPath in STATIC_PAGE_META;
-    const isNotFound = !tool && !isKnownStatic;
+    const { lang, cleanPath } = parsePath(currentPath);
+    const t = getTranslations(lang);
+    const rtl = isRTL(lang);
+    const langLocale = ALL_LANGUAGES[lang]?.locale.replace('-', '_') || 'en_US';
 
-    const meta: PageMeta = tool
-      ? {
-          title: tool.seoTitle,
-          description: tool.seoDescription,
-          keywords: tool.seoKeywords,
-          path: tool.path,
-        }
-      : isKnownStatic
-      ? STATIC_PAGE_META[currentPath]
-      : {
-          title: `404 Page Not Found — ${SITE_CONFIG.name}`,
-          description: 'The requested page could not be found on SimplePDF.',
-          keywords: SITE_CONFIG.keywords,
-          path: currentPath,
-        };
+    // Update HTML lang and dir for instant RTL/LTR switching & crawler clarity
+    document.documentElement.lang = lang;
+    document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+
+    const isHome = cleanPath === '/';
+    const isKnownStatic = cleanPath in STATIC_PAGE_META;
+    const isNotFound = !tool && !isHome && !isKnownStatic;
+
+    let meta: PageMeta;
+    if (tool) {
+      const localizedTool = tool.id === 'merge-pdf' ? t.mergeTool : t.splitTool;
+      meta = {
+        title: localizedTool.seoTitle,
+        description: localizedTool.seoDescription,
+        keywords: localizedTool.seoKeywords,
+        path: formatLocalizedPath(tool.path, lang),
+      };
+    } else if (isHome) {
+      meta = {
+        title: t.siteTitle,
+        description: t.siteDescription,
+        keywords: t.siteKeywords,
+        path: formatLocalizedPath('/', lang),
+      };
+    } else if (isKnownStatic) {
+      const staticMeta = STATIC_PAGE_META[cleanPath];
+      meta = {
+        ...staticMeta,
+        path: formatLocalizedPath(staticMeta.path, lang),
+      };
+    } else {
+      meta = {
+        title: `404 Page Not Found — ${SITE_CONFIG.name}`,
+        description: 'The requested page could not be found on SimplePDF.',
+        keywords: SITE_CONFIG.keywords,
+        path: currentPath,
+      };
+    }
 
     const canonicalUrl = `${SITE_CONFIG.domain}${meta.path === '/' ? '/' : meta.path}`;
 
@@ -123,12 +144,28 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ tool, currentPath }) => {
     upsertMeta('property', 'og:title', meta.title);
     upsertMeta('property', 'og:description', meta.description);
     upsertMeta('property', 'og:url', canonicalUrl);
+    upsertMeta('property', 'og:locale', langLocale);
     upsertMeta('name', 'twitter:title', meta.title);
     upsertMeta('name', 'twitter:description', meta.description);
+
+    // Reciprocal hreflang links for Google Search Console international SEO
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+    if (!isNotFound) {
+      const hreflangs = getHreflangLinks(cleanPath);
+      hreflangs.forEach(({ lang: altLang, href }) => {
+        const link = document.createElement('link');
+        link.rel = 'alternate';
+        link.hreflang = altLang;
+        link.href = href;
+        document.head.appendChild(link);
+      });
+    }
 
     // JSON-LD Structured Data
     const existingScript = document.getElementById('simplepdf-jsonld');
     if (existingScript) existingScript.remove();
+
+    const localizedTool = tool ? (tool.id === 'merge-pdf' ? t.mergeTool : t.splitTool) : null;
 
     const schemas: Record<string, unknown>[] = [
       {
@@ -142,8 +179,9 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ tool, currentPath }) => {
       {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
-        name: tool ? `${tool.name} — ${SITE_CONFIG.name}` : SITE_CONFIG.name,
+        name: localizedTool ? `${localizedTool.name} — ${SITE_CONFIG.name}` : SITE_CONFIG.name,
         url: canonicalUrl,
+        inLanguage: lang,
         description: meta.description,
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'Any (Web Browser)',
@@ -155,7 +193,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ tool, currentPath }) => {
       },
     ];
 
-    if (tool) {
+    if (tool && localizedTool) {
       schemas.push({
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
@@ -164,22 +202,22 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ tool, currentPath }) => {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: `${SITE_CONFIG.domain}/`,
+            item: `${SITE_CONFIG.domain}${formatLocalizedPath('/', lang)}`,
           },
           {
             '@type': 'ListItem',
             position: 2,
-            name: tool.name,
+            name: localizedTool.name,
             item: canonicalUrl,
           },
         ],
       });
 
-      if (tool.faqs.length > 0) {
+      if (localizedTool.faqs.length > 0) {
         schemas.push({
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
-          mainEntity: tool.faqs.map((faq) => ({
+          mainEntity: localizedTool.faqs.map((faq) => ({
             '@type': 'Question',
             name: faq.question,
             acceptedAnswer: {

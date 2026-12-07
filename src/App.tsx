@@ -5,8 +5,9 @@ import { HomePage } from './components/home/HomePage';
 import { SEOHead } from './components/common/SEOHead';
 import { CookieConsent } from './components/common/CookieConsent';
 import { TOOLS } from './data/tools';
+import { parsePath, formatLocalizedPath } from './utils/url';
+import { isRTL } from './i18n/languages';
 
-// Lazy-load tool workspace & secondary pages for ultra-fast initial FCP/LCP
 const ToolWorkspace = lazy(() =>
   import('./components/tools/ToolWorkspace').then((m) => ({ default: m.ToolWorkspace }))
 );
@@ -58,44 +59,53 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const normalizedPath = currentPath === '/' ? '/' : currentPath.replace(/\/+$/, '');
-  const currentTool = TOOLS.find((t) => t.path === normalizedPath);
+  const { lang, cleanPath } = parsePath(currentPath);
+  const rtl = isRTL(lang);
+  const currentTool = TOOLS.find((t) => t.path === cleanPath);
+  const goLocalized = (rawPath: string) => navigateTo(formatLocalizedPath(rawPath, lang));
 
   const renderPage = () => {
     if (currentTool) {
-      return <ToolWorkspace key={currentTool.id} tool={currentTool} onNavigate={navigateTo} />;
+      return (
+        <ToolWorkspace
+          key={`${currentTool.id}-${lang}`}
+          tool={currentTool}
+          currentLang={lang}
+          onNavigate={navigateTo}
+        />
+      );
     }
-    switch (normalizedPath) {
+    switch (cleanPath) {
       case '/':
-        return <HomePage onSelectTool={navigateTo} />;
+        return <HomePage currentLang={lang} onSelectTool={navigateTo} />;
       case '/about':
-        return <AboutPage onNavigate={navigateTo} />;
+        return <AboutPage onNavigate={goLocalized} />;
       case '/contact':
-        return <ContactPage onNavigate={navigateTo} />;
+        return <ContactPage onNavigate={goLocalized} />;
       case '/privacy':
-        return <PrivacyPage onNavigate={navigateTo} />;
+        return <PrivacyPage onNavigate={goLocalized} />;
       case '/terms':
-        return <TermsPage onNavigate={navigateTo} />;
+        return <TermsPage onNavigate={goLocalized} />;
       case '/disclaimer':
-        return <DisclaimerPage onNavigate={navigateTo} />;
+        return <DisclaimerPage onNavigate={goLocalized} />;
       case '/cookies':
-        return <CookiesPage onNavigate={navigateTo} />;
+        return <CookiesPage onNavigate={goLocalized} />;
       default:
-        return <NotFoundPage onNavigate={navigateTo} />;
+        return <NotFoundPage onNavigate={goLocalized} />;
     }
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      <SEOHead tool={currentTool} currentPath={normalizedPath} />
-      <Navbar currentPath={normalizedPath} onNavigate={navigateTo} />
+    <div dir={rtl ? 'rtl' : 'ltr'} className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      <SEOHead tool={currentTool} currentPath={currentPath} />
+      <Navbar currentPath={currentPath} onNavigate={navigateTo} />
 
       <main className="flex-1">
         <Suspense fallback={<PageFallback />}>{renderPage()}</Suspense>
       </main>
 
-      <Footer onNavigate={navigateTo} />
-      <CookieConsent onNavigate={navigateTo} />
+      <Footer currentLang={lang} onNavigate={navigateTo} />
+      <CookieConsent currentLang={lang} onNavigate={navigateTo} />
     </div>
   );
 }

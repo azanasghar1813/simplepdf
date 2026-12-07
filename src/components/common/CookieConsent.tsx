@@ -1,14 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Cookie, X } from 'lucide-react';
+import { getTranslations } from '../../i18n/translations';
+import { formatLocalizedPath } from '../../utils/url';
 
 interface CookieConsentProps {
+  currentLang: string;
   onNavigate: (path: string) => void;
 }
 
 const CONSENT_KEY = 'simplepdf_cookie_consent';
 
-export const CookieConsent: React.FC<CookieConsentProps> = ({ onNavigate }) => {
+export const CookieConsent: React.FC<CookieConsentProps> = ({ currentLang, onNavigate }) => {
   const [visible, setVisible] = useState(false);
+  const t = getTranslations(currentLang);
 
   useEffect(() => {
     try {
@@ -17,7 +21,7 @@ export const CookieConsent: React.FC<CookieConsentProps> = ({ onNavigate }) => {
         setVisible(true);
       }
     } catch {
-      // Ignore storage errors in restricted environments
+      // Ignore storage errors
     }
   }, []);
 
@@ -44,21 +48,20 @@ export const CookieConsent: React.FC<CookieConsentProps> = ({ onNavigate }) => {
           <Cookie className="w-5 h-5" />
         </div>
         <div className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          We use essential browser storage and third-party advertising/analytics cookies (such as Google AdSense) to keep SimplePDF free and improve performance. Your PDF files are never uploaded. Read our{' '}
+          {t.cookieText}{' '}
           <button
-            onClick={() => onNavigate('/cookies')}
+            onClick={() => onNavigate(formatLocalizedPath('/cookies', currentLang))}
             className="text-brand-600 font-semibold underline hover:text-brand-700"
           >
-            Cookie Policy
+            {t.cookiePolicyLink}
           </button>{' '}
-          and{' '}
+          •{' '}
           <button
-            onClick={() => onNavigate('/privacy')}
+            onClick={() => onNavigate(formatLocalizedPath('/privacy', currentLang))}
             className="text-brand-600 font-semibold underline hover:text-brand-700"
           >
-            Privacy Policy
+            {t.privacyPolicyLink}
           </button>
-          .
         </div>
       </div>
 
@@ -67,13 +70,13 @@ export const CookieConsent: React.FC<CookieConsentProps> = ({ onNavigate }) => {
           onClick={() => handleChoice('essential')}
           className="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100 transition-colors"
         >
-          Essential Only
+          {t.cookieEssential}
         </button>
         <button
           onClick={() => handleChoice('accepted')}
           className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs transition-colors"
         >
-          Accept All
+          {t.cookieAccept}
         </button>
         <button
           onClick={() => handleChoice('essential')}
