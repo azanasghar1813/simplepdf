@@ -53,7 +53,7 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onNavigate }) => {
                   onClick={() => onNavigate('/blog/how-to-merge-pdf')}
                   className="hover:text-brand-600 font-medium transition-colors"
                 >
-                  How to Merge PDF
+                  {t.footerHowToMerge}
                 </button>
               </li>
               <li>
@@ -61,7 +61,7 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onNavigate }) => {
                   onClick={() => onNavigate('/blog/how-to-split-pdf')}
                   className="hover:text-brand-600 font-medium transition-colors"
                 >
-                  How to Split PDF
+                  {t.footerHowToSplit}
                 </button>
               </li>
               <li>
@@ -69,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onNavigate }) => {
                   onClick={() => onNavigate('/faq')}
                   className="hover:text-brand-600 font-medium transition-colors"
                 >
-                  PDF FAQs
+                  {t.footerFaqs}
                 </button>
               </li>
             </ul>
