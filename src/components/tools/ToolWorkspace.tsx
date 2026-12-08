@@ -619,6 +619,25 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               {localizedTool.whatItDoes}
             </p>
+            <figure className="pt-2">
+              <img
+                src={
+                  tool.id === 'merge-pdf'
+                    ? '/images/merge-pdf-tool.webp'
+                    : '/images/split-pdf-tool.webp'
+                }
+                alt={
+                  tool.id === 'merge-pdf'
+                    ? `${localizedTool.name} — Online PDF merger tool interface`
+                    : `${localizedTool.name} — Online PDF splitter interface`
+                }
+                width={1200}
+                height={760}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto rounded-2xl border border-slate-200 shadow-2xs"
+              />
+            </figure>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

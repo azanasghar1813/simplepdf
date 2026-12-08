@@ -37,6 +37,26 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ post, currentLang, o
             </h1>
 
             <p className="text-base text-slate-600 leading-relaxed">{post.excerpt}</p>
+
+            <figure className="pt-3">
+              <img
+                src={
+                  post.targetToolPath === '/merge-pdf'
+                    ? '/images/merge-pdf-tool.webp'
+                    : '/images/split-pdf-tool.webp'
+                }
+                alt={
+                  post.targetToolPath === '/merge-pdf'
+                    ? 'Online PDF merger tool interface on SimplePDF'
+                    : 'Online PDF splitter interface on SimplePDF'
+                }
+                width={1200}
+                height={760}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto rounded-2xl border border-slate-200 shadow-2xs"
+              />
+            </figure>
           </header>
 
           <div className="space-y-8">

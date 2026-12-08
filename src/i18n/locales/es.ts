@@ -1,0 +1,218 @@
+import type { TranslationSet } from '../translations';
+
+export const ES: TranslationSet = {
+  siteTitle: 'SimplePDF — Unir y Dividir PDF Gratis Online (100% Privado)',
+  siteDescription:
+    'Une múltiples archivos PDF o divide páginas de PDF gratis en línea. Procesamiento 100% privado en tu navegador sin subir archivos al servidor.',
+  siteKeywords: [
+    'unir pdf',
+    'dividir pdf',
+    'combinar pdf',
+    'juntar archivos pdf',
+    'extraer páginas pdf',
+    'unir pdf gratis',
+    'dividir pdf online',
+    'simplepdf',
+  ],
+  navMergePdf: 'Unir PDF',
+  navSplitPdf: 'Dividir PDF',
+  navAbout: 'Nosotros',
+  navContact: 'Contacto',
+  footerTagline:
+    'Herramientas gratuitas, rápidas y 100% privadas en tu navegador para unir y dividir PDF. Tus archivos nunca salen de tu dispositivo.',
+  footerToolsHeading: 'Herramientas PDF',
+  footerLegalHeading: 'Empresa y Legal',
+  footerAbout: 'Sobre Nosotros',
+  footerContact: 'Contacto',
+  footerPrivacy: 'Política de Privacidad',
+  footerTerms: 'Términos de Servicio',
+  footerDisclaimer: 'Aviso Legal',
+  footerCookies: 'Política de Cookies',
+  footerRights: 'Todos los derechos reservados.',
+  footerClientSide: 'Procesamiento 100% Local • Sin Subidas',
+  heroBadge: '100% Privado • Procesamiento en el Navegador',
+  heroTitleStart: 'Une y Divide PDFs',
+  heroTitleAccent: 'Sin Esfuerzo',
+  heroSubtitle:
+    'Combina varios documentos PDF en uno solo o extrae páginas específicas en segundos. Rápido, gratis y sin marcas de agua.',
+  openTool: 'Abrir',
+  whyZeroTitle: 'Sin Subidas al Servidor',
+  whyZeroDesc:
+    'Tus documentos nunca salen de tu dispositivo. Todo se procesa localmente en la memoria de tu navegador.',
+  whyFastTitle: 'Procesamiento Instantáneo',
+  whyFastDesc:
+    'Sin esperas ni colas de subida. Combina o extrae páginas PDF en milisegundos.',
+  whyFreeTitle: 'Gratis y Sin Marcas',
+  whyFreeDesc:
+    'Sin marcas de agua, sin registro y conservando las fuentes y el diseño original de tus PDFs.',
+  guideHeading: 'Todo lo que Necesitas para Organizar tus PDFs',
+  guideSubheading:
+    'SimplePDF se enfoca en las dos tareas esenciales de PDF—unir archivos y dividir páginas—sin menús pesados ni riesgos de privacidad.',
+  howMergeHelps: 'Cómo te Ayuda Unir PDF',
+  howSplitHelps: 'Cómo te Ayuda Dividir PDF',
+  faqHeading: 'Preguntas Frecuentes',
+  homeFaqs: [
+    {
+      question: '¿Unir PDF y Dividir PDF son completamente gratis?',
+      answer:
+        'Sí. Ambas herramientas en SimplePDF son 100% gratuitas, sin costos ocultos, sin registro y sin marcas de agua.',
+    },
+    {
+      question: '¿SimplePDF sube mis archivos PDF a algún servidor?',
+      answer:
+        'No. Toda la unión, extracción de páginas y creación de archivos ZIP ocurre localmente en tu navegador.',
+    },
+    {
+      question: '¿Cuál es la diferencia entre Unir PDF y Dividir PDF?',
+      answer:
+        'Unir PDF combina varios archivos PDF en un solo documento en el orden que elijas. Dividir PDF permite extraer rangos de páginas o separar cada página en archivos individuales.',
+    },
+    {
+      question: '¿Funciona SimplePDF en móviles, Mac y Windows?',
+      answer:
+        'Sí. Funciona en cualquier navegador moderno (Chrome, Safari, Edge, Firefox) en Windows, macOS, Linux, Android e iOS sin instalar programas.',
+    },
+  ],
+  backToHome: 'Volver al Inicio',
+  switchTo: 'Cambiar a',
+  selectPdfFiles: 'Seleccionar Archivos PDF',
+  selectSinglePdf: 'Seleccionar Archivo PDF',
+  dragDropFiles: 'o arrastra y suelta tus archivos aquí',
+  dragDropFile: 'o arrastra y suelta tu archivo aquí',
+  supportedFormat: 'Formato compatible: .pdf • Tamaño máx.: 100MB por archivo • 100% Privado',
+  selectedFile: 'Archivo Seleccionado',
+  selectedFiles: 'Archivos Seleccionados',
+  totalLabel: 'Total',
+  addMore: '+ Añadir Más',
+  clearAll: 'Limpiar Todo',
+  extractCustomRange: 'Extraer Rango Personalizado (Un PDF)',
+  splitEveryPageZip: 'Dividir Cada Página (Archivo ZIP)',
+  pagesToExtractLabel: 'Páginas a Extraer (ej. 1-3, 5, 8)',
+  totalPagesLabel: 'Total de páginas',
+  splitAllHint: 'Cada página se guardará como un archivo PDF individual dentro de un ZIP descargable.',
+  addMoreHint: 'Añade al menos un archivo PDF más para unir.',
+  processedLocally: 'Procesado localmente en tu navegador — sin subidas al servidor',
+  processingTitle: 'Procesando tu Documento...',
+  readyTitle: '¡Tu Archivo Está Listo!',
+  downloadPdf: 'Descargar PDF',
+  downloadZip: 'Descargar ZIP',
+  processAnother: 'Procesar Otro Archivo',
+  errorTitle: 'Algo salió mal',
+  tryAgain: 'Intentar de Nuevo',
+  whatDoesItDo: '¿Qué Hace Esta Herramienta?',
+  howToUse: 'Cómo Usar',
+  keyFeatures: 'Características Clave',
+  commonUseCases: 'Casos de Uso Comunes',
+  mergeTool: {
+    name: 'Unir PDF',
+    description: 'Combina múltiples archivos PDF en un único documento en cualquier orden.',
+    longDescription:
+      'Une archivos PDF en línea fácilmente. Arrastra tus documentos, ordénalos como prefieras y combínalos en un solo PDF con 100% de privacidad en tu navegador.',
+    seoTitle: 'Unir PDF Gratis Online — Combinar Varios PDF en Uno | SimplePDF',
+    seoDescription:
+      'Une archivos PDF gratis en línea con SimplePDF. Combina varios PDFs en un documento en segundos, ordena páginas y trabaja sin marcas de agua ni subidas.',
+    seoKeywords: [
+      'unir pdf',
+      'combinar pdf',
+      'juntar pdf online',
+      'unir pdf gratis sin marca de agua',
+      'combinar varios pdf en uno',
+    ],
+    whatItDoes:
+      'La herramienta Unir PDF toma dos o más documentos PDF separados y une todas sus páginas en un único archivo continuo. Organiza informes, facturas, contratos y apuntes manteniendo las fuentes y el diseño original.',
+    howToSteps: [
+      'Haz clic en "Seleccionar Archivos PDF" o arrastra dos o más PDFs al área de carga.',
+      'Revisa la miniatura y el número de páginas de cada archivo, y ordénalos con las flechas Arriba/Abajo.',
+      'Haz clic en "Unir PDF" para combinar todos los documentos localmente en tu navegador.',
+      'Descarga tu PDF unido al instante, sin marcas de agua y sin subir archivos.',
+    ],
+    features: [
+      'Combina hasta 20 archivos PDF en una sola operación.',
+      'Reordenación instantánea con conteo de páginas y vista previa de la primera página.',
+      'Procesamiento 100% local: tus PDFs confidenciales nunca salen de tu dispositivo.',
+      'Sin marcas de agua, sin registro y con la calidad original intacta.',
+    ],
+    useCases: [
+      'Estudiantes: Une diapositivas, tareas y artículos en un solo documento de entrega.',
+      'Empresas y Finanzas: Combina facturas mensuales, recibos e informes en un PDF.',
+      'Candidatos: Junta tu currículum, carta de presentación y certificados en un paquete.',
+      'Legal e Inmobiliaria: Consolida contratos firmados y anexos en un único archivo.',
+    ],
+    faqs: [
+      {
+        question: '¿Es seguro unir archivos PDF confidenciales en SimplePDF?',
+        answer:
+          'Sí. SimplePDF procesa cada PDF 100% localmente dentro de tu navegador. Tus archivos nunca se suben a ningún servidor.',
+      },
+      {
+        question: '¿Cuántos archivos PDF puedo combinar a la vez?',
+        answer:
+          'Puedes unir hasta 20 archivos PDF a la vez (hasta 100MB por archivo) totalmente gratis y sin crear cuenta.',
+      },
+      {
+        question: '¿Unir PDFs reduce la calidad o añade marca de agua?',
+        answer:
+          'No. Nuestro combinador copia las páginas originales directamente sin recomprimir texto ni imágenes y nunca añade marcas de agua.',
+      },
+    ],
+  },
+  splitTool: {
+    name: 'Dividir PDF',
+    description: 'Separa páginas o extrae rangos personalizados en archivos PDF independientes.',
+    longDescription:
+      'Divide un PDF en páginas individuales o extrae rangos personalizados (ej. 1-3, 5, 8-10) en segundos. Rápido, gratis y 100% privado en tu navegador.',
+    seoTitle: 'Dividir PDF Gratis Online — Extraer Páginas de PDF | SimplePDF',
+    seoDescription:
+      'Divide archivos PDF gratis en línea con SimplePDF. Extrae páginas específicas o separa cada página en un ZIP de forma privada y sin subidas.',
+    seoKeywords: [
+      'dividir pdf',
+      'extraer páginas pdf',
+      'separar páginas pdf',
+      'dividir pdf online gratis',
+      'cortar pdf',
+    ],
+    whatItDoes:
+      'La herramienta Dividir PDF te permite separar un documento PDF grande en archivos más pequeños. Ya sea que necesites solo un rango de páginas o cada página guardada como un PDF individual en un ZIP, conserva toda la calidad original.',
+    howToSteps: [
+      'Sube el archivo PDF que deseas dividir (hasta 100MB).',
+      'Elige "Extraer Rango Personalizado" (ej. 1-3, 5, 8) o "Dividir Cada Página (ZIP)".',
+      'Haz clic en "Dividir PDF" para procesar el documento al instante en tu navegador.',
+      'Descarga tu nuevo PDF o archivo ZIP de páginas individuales de inmediato.',
+    ],
+    features: [
+      'Dos modos flexibles: extraer rangos específicos o separar cada página en un ZIP.',
+      'Detección automática del número total de páginas.',
+      'Ejecución 100% local: tus documentos privados permanecen en tu dispositivo.',
+      'Conserva enlaces, fuentes y gráficos de alta resolución.',
+    ],
+    useCases: [
+      'Oficina: Extrae una factura o página firmada de un paquete escaneado.',
+      'Educación: Separa capítulos o ejercicios específicos de un libro PDF extenso.',
+      'Recursos Humanos: Divide nóminas o formularios individuales de un lote combinado.',
+      'Legal: Comparte únicamente los anexos relevantes sin exponer todo el expediente.',
+    ],
+    faqs: [
+      {
+        question: '¿Cómo extraigo páginas específicas de un PDF?',
+        answer:
+          'Selecciona "Extraer Rango Personalizado" e introduce los números separados por comas o guiones, por ejemplo "1-3, 5, 8-10".',
+      },
+      {
+        question: '¿Puedo dividir todas las páginas de un PDF en archivos separados a la vez?',
+        answer:
+          '¡Sí! Selecciona "Dividir Cada Página (Archivo ZIP)" y SimplePDF creará un PDF por cada página dentro de un ZIP descargable.',
+      },
+      {
+        question: '¿Se suben mis archivos a un servidor al dividir?',
+        answer:
+          'Nunca. Toda la extracción de páginas y compresión ZIP ocurre localmente en tu navegador.',
+      },
+    ],
+  },
+  cookieText:
+    'Usamos almacenamiento esencial y cookies de publicidad/analítica (como Google AdSense) para mantener SimplePDF gratis. Tus PDFs nunca se suben.',
+  cookiePolicyLink: 'Política de Cookies',
+  privacyPolicyLink: 'Política de Privacidad',
+  cookieEssential: 'Solo Esenciales',
+  cookieAccept: 'Aceptar Todo',
+};
