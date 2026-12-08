@@ -6,11 +6,21 @@ import { HomePage } from './components/home/HomePage';
 import { SEOHead } from './components/common/SEOHead';
 import { CookieConsent } from './components/common/CookieConsent';
 import { TOOLS } from './data/tools';
+import { BLOG_POSTS } from './data/blogPosts';
 import { parsePath, formatLocalizedPath } from './utils/url';
 import { isRTL } from './i18n/languages';
 
 const ToolWorkspace = lazy(() =>
   import('./components/tools/ToolWorkspace').then((m) => ({ default: m.ToolWorkspace }))
+);
+const BlogPage = lazy(() =>
+  import('./pages/BlogPage').then((m) => ({ default: m.BlogPage }))
+);
+const BlogPostPage = lazy(() =>
+  import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage }))
+);
+const FaqPage = lazy(() =>
+  import('./pages/FaqPage').then((m) => ({ default: m.FaqPage }))
 );
 const AboutPage = lazy(() =>
   import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
@@ -63,6 +73,9 @@ export default function App() {
   const { lang, cleanPath } = parsePath(currentPath);
   const rtl = isRTL(lang);
   const currentTool = TOOLS.find((t) => t.path === cleanPath);
+  const isBlogPost = cleanPath.startsWith('/blog/') && cleanPath.length > 6;
+  const blogSlug = isBlogPost ? cleanPath.replace('/blog/', '') : null;
+  const currentBlogPost = blogSlug ? BLOG_POSTS.find((p) => p.slug === blogSlug) : undefined;
   const goLocalized = (rawPath: string) => navigateTo(formatLocalizedPath(rawPath, lang));
 
   const renderPage = () => {
@@ -76,9 +89,22 @@ export default function App() {
         />
       );
     }
+    if (currentBlogPost) {
+      return (
+        <BlogPostPage
+          post={currentBlogPost}
+          currentLang={lang}
+          onNavigate={navigateTo}
+        />
+      );
+    }
     switch (cleanPath) {
       case '/':
         return <HomePage currentLang={lang} onSelectTool={navigateTo} />;
+      case '/blog':
+        return <BlogPage currentLang={lang} onNavigate={navigateTo} />;
+      case '/faq':
+        return <FaqPage currentLang={lang} onNavigate={navigateTo} />;
       case '/about':
         return <AboutPage onNavigate={goLocalized} />;
       case '/contact':
@@ -98,7 +124,7 @@ export default function App() {
 
   return (
     <div dir={rtl ? 'rtl' : 'ltr'} className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      <SEOHead tool={currentTool} currentPath={currentPath} />
+      <SEOHead tool={currentTool} blogPost={currentBlogPost} currentPath={currentPath} />
       <Navbar currentPath={currentPath} onNavigate={navigateTo} />
 
       <main className="flex-1">

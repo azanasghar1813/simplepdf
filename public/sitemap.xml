@@ -5,6 +5,12 @@
   <url><loc>https://simplepdf.me/merge-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
   <url><loc>https://simplepdf.me/split-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
 
+  <!-- Guides & FAQ Pages -->
+  <url><loc>https://simplepdf.me/blog</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://simplepdf.me/blog/how-to-merge-pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/blog/how-to-split-pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/faq</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>
+
   <!-- Legal & Trust Pages -->
   <url><loc>https://simplepdf.me/about</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://simplepdf.me/contact</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>

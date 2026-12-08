@@ -48,6 +48,30 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onNavigate }) => {
                   {t.navSplitPdf}
                 </button>
               </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('/blog/how-to-merge-pdf')}
+                  className="hover:text-brand-600 font-medium transition-colors"
+                >
+                  How to Merge PDF
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('/blog/how-to-split-pdf')}
+                  className="hover:text-brand-600 font-medium transition-colors"
+                >
+                  How to Split PDF
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('/faq')}
+                  className="hover:text-brand-600 font-medium transition-colors"
+                >
+                  PDF FAQs
+                </button>
+              </li>
             </ul>
           </div>
 

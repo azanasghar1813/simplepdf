@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { ToolMeta } from '../../types';
+import { BlogPost } from '../../data/blogPosts';
+import { FAQ_ITEMS } from '../../pages/FaqPage';
 import { SITE_CONFIG } from '../../config/site';
 import { getTranslations } from '../../i18n/translations';
 import { isRTL, ALL_LANGUAGES } from '../../i18n/languages';
@@ -54,6 +56,20 @@ const STATIC_PAGE_META: Record<string, PageMeta> = {
     keywords: ['simplepdf cookie policy', 'manage cookies', 'adsense cookies'],
     path: '/cookies',
   },
+  '/blog': {
+    title: 'PDF Guides & Tutorials — SimplePDF Blog',
+    description:
+      'Step-by-step guides on how to merge PDF files, split PDF pages, and manage PDFs privately in your browser.',
+    keywords: ['pdf guides', 'how to merge pdf', 'how to split pdf', 'simplepdf blog'],
+    path: '/blog',
+  },
+  '/faq': {
+    title: 'Frequently Asked Questions — SimplePDF',
+    description:
+      'Answers to common questions about Merge PDF, Split PDF, file privacy, size limits, and browser support on SimplePDF.',
+    keywords: ['simplepdf faq', 'merge pdf faq', 'split pdf faq'],
+    path: '/faq',
+  },
 };
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -78,10 +94,11 @@ function upsertLink(rel: string, href: string) {
 
 interface SEOHeadProps {
   tool?: ToolMeta;
+  blogPost?: BlogPost;
   currentPath: string;
 }
 
-export const SEOHead: React.FC<SEOHeadProps> = ({ tool, currentPath }) => {
+export const SEOHead: React.FC<SEOHeadProps> = ({ tool, blogPost, currentPath }) => {
   useEffect(() => {
     const { lang, cleanPath } = parsePath(currentPath);
     const t = getTranslations(lang);
@@ -94,7 +111,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ tool, currentPath }) => {
 
     const isHome = cleanPath === '/';
     const isKnownStatic = cleanPath in STATIC_PAGE_META;
-    const isNotFound = !tool && !isHome && !isKnownStatic;
+    const isNotFound = !tool && !blogPost && !isHome && !isKnownStatic;
 
     let meta: PageMeta;
     if (tool) {
@@ -104,6 +121,13 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ tool, currentPath }) => {
         description: localizedTool.seoDescription,
         keywords: localizedTool.seoKeywords,
         path: formatLocalizedPath(tool.path, lang),
+      };
+    } else if (blogPost) {
+      meta = {
+        title: blogPost.seoTitle,
+        description: blogPost.seoDescription,
+        keywords: blogPost.seoKeywords,
+        path: `/blog/${blogPost.slug}`,
       };
     } else if (isHome) {
       meta = {
@@ -237,12 +261,51 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ tool, currentPath }) => {
       }
     }
 
+    if (blogPost) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: blogPost.title,
+        description: blogPost.seoDescription,
+        datePublished: blogPost.publishedAt,
+        dateModified: blogPost.publishedAt,
+        author: {
+          '@type': 'Organization',
+          name: SITE_CONFIG.name,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_CONFIG.name,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${SITE_CONFIG.domain}/logo.svg`,
+          },
+        },
+        mainEntityOfPage: canonicalUrl,
+      });
+    }
+
+    if (cleanPath === '/faq') {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: FAQ_ITEMS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      });
+    }
+
     const script = document.createElement('script');
     script.id = 'simplepdf-jsonld';
     script.type = 'application/ld+json';
     script.text = JSON.stringify(schemas);
     document.head.appendChild(script);
-  }, [tool, currentPath]);
+  }, [tool, blogPost, currentPath]);
 
   return null;
 };

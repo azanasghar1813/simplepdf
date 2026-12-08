@@ -59,6 +59,17 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           })}
 
           <button
+            onClick={() => handleNav('/blog')}
+            className={`px-3 py-2 rounded-xl text-sm font-semibold transition-colors ${
+              cleanPath.startsWith('/blog')
+                ? 'text-brand-600 bg-brand-50'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            }`}
+          >
+            Guides
+          </button>
+
+          <button
             onClick={() => handleNav('/about')}
             className={`px-3 py-2 rounded-xl text-sm font-semibold transition-colors ${
               cleanPath === '/about'
@@ -117,6 +128,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               </button>
             );
           })}
+          <button
+            onClick={() => handleNav('/blog')}
+            className="w-full text-left px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100"
+          >
+            Guides
+          </button>
           <button
             onClick={() => handleNav('/about')}
             className="w-full text-left px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100"
