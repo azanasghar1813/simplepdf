@@ -145,8 +145,10 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ tool, currentPath }) => {
     upsertMeta('property', 'og:description', meta.description);
     upsertMeta('property', 'og:url', canonicalUrl);
     upsertMeta('property', 'og:locale', langLocale);
+    upsertMeta('property', 'og:image', `${SITE_CONFIG.domain}/og-cover.png`);
     upsertMeta('name', 'twitter:title', meta.title);
     upsertMeta('name', 'twitter:description', meta.description);
+    upsertMeta('name', 'twitter:image', `${SITE_CONFIG.domain}/og-cover.png`);
 
     // Reciprocal hreflang links for Google Search Console international SEO
     document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
@@ -168,6 +170,12 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ tool, currentPath }) => {
     const localizedTool = tool ? (tool.id === 'merge-pdf' ? t.mergeTool : t.splitTool) : null;
 
     const schemas: Record<string, unknown>[] = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: SITE_CONFIG.name,
+        url: `${SITE_CONFIG.domain}/`,
+      },
       {
         '@context': 'https://schema.org',
         '@type': 'Organization',
