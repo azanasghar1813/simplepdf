@@ -51,7 +51,7 @@ export const DE: TranslationSet = {
   guideSubheading:
     'SimplePDF konzentriert sich auf die zwei wichtigsten PDF-Aufgaben—Zusammenfügen und Teilen—ohne unnötigen Ballast oder Datenschutzrisiken.',
   guideIntroExtra:
-    'SimplePDF ist eine einfache PDF-Software für alltägliche Dokumentaufgaben. Ob Sie ein einfaches PDF-Teilen und -Zusammenfügen für eine Bewerbung, eine Schulaufgabe oder einen Bürobericht benötigen – Sie können PDF-Dateien in Sekunden online im Browser teilen und zusammenfügen, ganz ohne Server-Upload.',
+    'SimplePDF ist eine einfache PDF-Software für alltägliche Dokumentaufgaben. Ob Sie ein einfaches PDF-Teilen und -Zusammenfügen für eine Bewerbung, eine Schulaufgabe oder einen Bürobericht benötigen – Sie können PDF-Dateien in Sekunden online im Browser teilen und zusammenfügen, ganz ohne Server-Upload. Suchen Sie ein Online-Tool zum Teilen und Zusammenfügen von PDFs, das Ihre Dateien privat hält? SimplePDF erledigt beides direkt in Ihrem Browser – ohne Uploads, ohne Anmeldung, ohne Wasserzeichen.',
   howMergeHelps: 'So hilft Ihnen PDF zusammenfügen',
   howSplitHelps: 'So hilft Ihnen PDF teilen',
   faqHeading: 'Häufig gestellte Fragen',

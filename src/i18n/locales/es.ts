@@ -53,7 +53,7 @@ export const ES: TranslationSet = {
   guideSubheading:
     'SimplePDF se enfoca en las dos tareas esenciales de PDF—unir archivos y dividir páginas—sin menús pesados ni riesgos de privacidad.',
   guideIntroExtra:
-    'SimplePDF es un software PDF sencillo para tus tareas diarias con documentos. Ya sea que necesites dividir y unir PDF de forma básica para una solicitud de empleo, una tarea escolar o un informe de oficina, puedes dividir y unir archivos PDF en línea en segundos, directamente en tu navegador y sin subir archivos al servidor.',
+    'SimplePDF es un software PDF sencillo para tus tareas diarias con documentos. Ya sea que necesites dividir y unir PDF de forma básica para una solicitud de empleo, una tarea escolar o un informe de oficina, puedes dividir y unir archivos PDF en línea en segundos, directamente en tu navegador y sin subir archivos al servidor. ¿Buscas una herramienta en línea para dividir y unir PDF que mantenga tus archivos privados? SimplePDF hace ambas cosas directamente en tu navegador: sin subidas, sin registro y sin marcas de agua.',
   howMergeHelps: 'Cómo te Ayuda Unir PDF',
   howSplitHelps: 'Cómo te Ayuda Dividir PDF',
   faqHeading: 'Preguntas Frecuentes',

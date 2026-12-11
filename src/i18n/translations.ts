@@ -170,7 +170,7 @@ const EN: TranslationSet = {
   guideSubheading:
     'SimplePDF focuses on the two most essential PDF workflows—combining multiple PDF files and splitting large PDFs—without bloated menus or privacy risks.',
   guideIntroExtra:
-    'SimplePDF is simple PDF software for everyday document tasks. Whether you need a basic PDF split and merge for a job application, school assignment, or office report, you can split and merge PDF files online in seconds — right in your browser, with zero server uploads.',
+    'SimplePDF is simple PDF software for everyday document tasks. Whether you need a basic PDF split and merge for a job application, school assignment, or office report, you can split and merge PDF files online in seconds — right in your browser, with zero server uploads. Looking for a PDF split and merge online tool that keeps your files private? SimplePDF does both right in your browser — no uploads, no sign-up, no watermarks.',
   howMergeHelps: 'How Merge PDF Helps You',
   howSplitHelps: 'How Split PDF Helps You',
   faqHeading: 'Frequently Asked Questions',

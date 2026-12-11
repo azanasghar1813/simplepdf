@@ -52,7 +52,7 @@ export const PT: TranslationSet = {
   guideSubheading:
     'O SimplePDF foca nos dois fluxos essenciais de PDF—juntar arquivos e dividir páginas—sem menus pesados nem riscos de privacidade.',
   guideIntroExtra:
-    'O SimplePDF é um software PDF simples para tarefas diárias com documentos. Seja para dividir e juntar PDFs de forma básica em uma candidatura de emprego, trabalho escolar ou relatório de escritório, você pode dividir e juntar arquivos PDF online em segundos — direto no navegador, sem envios ao servidor.',
+    'O SimplePDF é um software PDF simples para tarefas diárias com documentos. Seja para dividir e juntar PDFs de forma básica em uma candidatura de emprego, trabalho escolar ou relatório de escritório, você pode dividir e juntar arquivos PDF online em segundos — direto no navegador, sem envios ao servidor. Procurando uma ferramenta online para dividir e juntar PDF que mantenha seus arquivos privados? O SimplePDF faz ambos direto no seu navegador — sem uploads, sem cadastro e sem marcas d’água.',
   howMergeHelps: 'Como o Juntar PDF Ajuda Você',
   howSplitHelps: 'Como o Dividir PDF Ajuda Você',
   faqHeading: 'Perguntas Frequentes',

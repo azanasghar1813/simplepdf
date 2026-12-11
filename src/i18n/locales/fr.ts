@@ -52,7 +52,7 @@ export const FR: TranslationSet = {
   guideSubheading:
     'SimplePDF se concentre sur les deux tâches PDF essentielles—fusionner et diviser—sans menus superflus ni risques de confidentialité.',
   guideIntroExtra:
-    'SimplePDF est un logiciel PDF simple pour vos tâches documentaires quotidiennes. Que vous ayez besoin de diviser et fusionner un PDF de base pour une candidature, un devoir scolaire ou un rapport de bureau, vous pouvez diviser et fusionner des fichiers PDF en ligne en quelques secondes — directement dans votre navigateur, sans envoi serveur.',
+    'SimplePDF est un logiciel PDF simple pour vos tâches documentaires quotidiennes. Que vous ayez besoin de diviser et fusionner un PDF de base pour une candidature, un devoir scolaire ou un rapport de bureau, vous pouvez diviser et fusionner des fichiers PDF en ligne en quelques secondes — directement dans votre navigateur, sans envoi serveur. Vous cherchez un outil en ligne pour diviser et fusionner des PDF qui garde vos fichiers privés ? SimplePDF fait les deux directement dans votre navigateur — sans envoi, sans inscription et sans filigrane.',
   howMergeHelps: 'Comment Fusionner PDF vous Aide',
   howSplitHelps: 'Comment Diviser PDF vous Aide',
   faqHeading: 'Questions Fréquentes',
