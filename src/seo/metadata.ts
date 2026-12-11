@@ -219,7 +219,7 @@ export function resolveSEO(
       headline: blogPost.title,
       description: blogPost.seoDescription,
       datePublished: blogPost.publishedAt,
-      dateModified: blogPost.publishedAt,
+      dateModified: blogPost.modifiedAt || blogPost.publishedAt,
       author: {
         '@type': 'Organization',
         name: SITE_CONFIG.name,

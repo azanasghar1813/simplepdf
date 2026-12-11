@@ -14,6 +14,7 @@ export interface BlogPost {
   excerpt: string;
   readTime: string;
   publishedAt: string;
+  modifiedAt: string;
   targetToolPath: '/merge-pdf' | '/split-pdf';
   targetToolName: string;
   sections: BlogSection[];
@@ -38,6 +39,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'A complete step-by-step guide to combining multiple PDF documents into a single clean file without installing software or uploading sensitive files.',
     readTime: '4 min read',
     publishedAt: '2026-12-08',
+    modifiedAt: '2026-12-08',
     targetToolPath: '/merge-pdf',
     targetToolName: 'Open Merge PDF Tool',
     sections: [
@@ -96,6 +98,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Discover how to extract specific pages or separate every page of a large PDF into standalone files in seconds—100% privately in your browser.',
     readTime: '4 min read',
     publishedAt: '2026-12-08',
+    modifiedAt: '2026-12-08',
     targetToolPath: '/split-pdf',
     targetToolName: 'Open Split PDF Tool',
     sections: [
@@ -145,6 +148,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'If you work with PDF files, two tasks come up again and again: combining several documents into one, and pulling specific pages out of a large file. This basic guide explains PDF split and merge in simple words, and shows how to do both online for free.',
     readTime: '3 min read',
     publishedAt: '2026-12-11',
+    modifiedAt: '2026-12-11',
     targetToolPath: '/merge-pdf',
     targetToolName: 'Open Merge PDF Tool',
     sections: [
