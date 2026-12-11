@@ -124,7 +124,7 @@ export const ES: TranslationSet = {
     description: 'Combina múltiples archivos PDF en un único documento en cualquier orden.',
     longDescription:
       'Une archivos PDF en línea fácilmente. Arrastra tus documentos, ordénalos como prefieras y combínalos en un solo PDF con 100% de privacidad en tu navegador.',
-    seoTitle: 'Unir PDF Gratis Online — Combinar Varios PDF en Uno | SimplePDF',
+    seoTitle: 'Unir PDF Gratis Online — Combinar Archivos | SimplePDF',
     seoDescription:
       'Une archivos PDF gratis en línea con SimplePDF. Combina varios PDFs en un documento en segundos, ordena páginas y trabaja sin marcas de agua ni subidas.',
     seoKeywords: [
@@ -177,7 +177,7 @@ export const ES: TranslationSet = {
     description: 'Separa páginas o extrae rangos personalizados en archivos PDF independientes.',
     longDescription:
       'Divide un PDF en páginas individuales o extrae rangos personalizados (ej. 1-3, 5, 8-10) en segundos. Rápido, gratis y 100% privado en tu navegador.',
-    seoTitle: 'Dividir PDF Gratis Online — Extraer Páginas de PDF | SimplePDF',
+    seoTitle: 'Dividir PDF Gratis Online — Extraer Páginas | SimplePDF',
     seoDescription:
       'Divide archivos PDF gratis en línea con SimplePDF. Extrae páginas específicas o separa cada página en un ZIP de forma privada y sin subidas.',
     seoKeywords: [

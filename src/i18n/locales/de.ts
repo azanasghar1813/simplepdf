@@ -1,7 +1,7 @@
 import type { TranslationSet } from '../translations';
 
 export const DE: TranslationSet = {
-  siteTitle: 'SimplePDF — PDF Zusammenfügen & Teilen Kostenlos (100% Privat)',
+  siteTitle: 'SimplePDF — PDF Zusammenfügen & Teilen (100% Privat)',
   siteDescription:
     'PDF-Dateien kostenlos online zusammenfügen oder Seiten extrahieren. 100% private Verarbeitung direkt im Browser ohne Server-Upload und ohne Wasserzeichen.',
   siteKeywords: [
@@ -122,9 +122,9 @@ export const DE: TranslationSet = {
     description: 'Fügen Sie mehrere PDF-Dateien in beliebiger Reihenfolge zu einem Dokument zusammen.',
     longDescription:
       'PDF-Dateien mühelos online verbinden. Dokumente per Drag-and-Drop anordnen und mit 100% Browser-Privatsphäre zusammenführen.',
-    seoTitle: 'PDF Zusammenfügen Kostenlos Online — PDFs Verbinden | SimplePDF',
+    seoTitle: 'PDF Zusammenfügen Kostenlos Online Tool | SimplePDF',
     seoDescription:
-      'PDF-Dateien kostenlos online zusammenfügen mit SimplePDF. Mehrere PDFs in Sekunden verbinden, ohne Wasserzeichen und ohne Server-Upload.',
+      'PDF-Dateien kostenlos online zusammenfügen mit SimplePDF. Mehrere PDFs in Sekunden verbinden, sortieren, ohne Wasserzeichen und ohne Server-Upload.',
     seoKeywords: [
       'pdf zusammenfügen',
       'pdf verbinden',

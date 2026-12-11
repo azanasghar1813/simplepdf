@@ -23,7 +23,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'how-to-merge-pdf',
     title: 'How to Merge PDF Files Online for Free (Windows, Mac & Mobile)',
-    seoTitle: 'How to Merge PDF Files Online Free (Step-by-Step Guide) | SimplePDF',
+    seoTitle: 'How to Merge PDF Files Online Free — Guide | SimplePDF',
     seoDescription:
       'Learn how to merge multiple PDF files into one document on Windows, Mac, Android, or iPhone for free. 100% private in-browser guide with zero uploads.',
     seoKeywords: [
@@ -81,7 +81,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'how-to-split-pdf',
     title: 'How to Split PDF Pages Online Without Adobe Acrobat',
-    seoTitle: 'How to Split PDF Pages Online Free (Extract & Separate) | SimplePDF',
+    seoTitle: 'How to Split PDF Pages Online Free — Guide | SimplePDF',
     seoDescription:
       'Learn how to split a PDF into individual pages or extract custom page ranges online for free. Fast, private browser-based guide with zero server uploads.',
     seoKeywords: [

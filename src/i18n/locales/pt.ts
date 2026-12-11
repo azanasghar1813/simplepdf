@@ -1,7 +1,7 @@
 import type { TranslationSet } from '../translations';
 
 export const PT: TranslationSet = {
-  siteTitle: 'SimplePDF — Juntar e Dividir PDF Grátis Online (100% Privado)',
+  siteTitle: 'SimplePDF — Juntar e Dividir PDF Grátis (100% Privado)',
   siteDescription:
     'Junte vários arquivos PDF ou divida páginas de PDF grátis online. Processamento 100% privado no navegador sem envio ao servidor e sem marca d’água.',
   siteKeywords: [
@@ -176,9 +176,9 @@ export const PT: TranslationSet = {
     description: 'Extraia páginas específicas ou divida cada página em arquivos PDF separados.',
     longDescription:
       'Divida um PDF em páginas individuais ou extraia intervalos personalizados (ex.: 1-3, 5, 8-10) em segundos, com 100% de privacidade no navegador.',
-    seoTitle: 'Dividir PDF Grátis Online — Extrair Páginas de PDF | SimplePDF',
+    seoTitle: 'Dividir PDF Grátis Online — Extrair Páginas | SimplePDF',
     seoDescription:
-      'Divida arquivos PDF grátis online com o SimplePDF. Extraia páginas selecionadas ou separe cada página em um ZIP sem enviar arquivos.',
+      'Divida arquivos PDF grátis online com o SimplePDF. Extraia páginas selecionadas ou separe cada página em arquivos individuais em um ZIP sem enviar nada.',
     seoKeywords: [
       'dividir pdf',
       'extrair páginas pdf',

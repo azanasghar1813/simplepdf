@@ -27,7 +27,7 @@ const STATIC_PAGE_META: Record<
   { title: string; description: string; keywords: string[]; path: string }
 > = {
   '/about': {
-    title: 'About SimplePDF — Private In-Browser PDF Tools',
+    title: 'About SimplePDF — Free Private Browser PDF Tools Team',
     description:
       'Learn about SimplePDF, our mission to provide fast, free, and 100% private client-side Merge PDF and Split PDF tools with zero server uploads.',
     keywords: [
@@ -39,50 +39,51 @@ const STATIC_PAGE_META: Record<
     path: '/about',
   },
   '/contact': {
-    title: 'Contact Us — SimplePDF Support & Feedback',
+    title: 'Contact SimplePDF — Support, Help & Feedback Center',
     description:
-      'Get in touch with the SimplePDF team for support, bug reports, feature requests, or privacy inquiries.',
+      'Contact the SimplePDF support team for help with Merge PDF or Split PDF, bug reports, feature requests, or privacy and legal inquiries anytime.',
     keywords: ['contact simplepdf', 'simplepdf support', 'pdf tool help'],
     path: '/contact',
   },
   '/privacy': {
-    title: 'Privacy Policy — SimplePDF',
+    title: 'Privacy Policy — 100% Private PDF Tools | SimplePDF',
     description:
-      'Read SimplePDF Privacy Policy. Learn how we protect your data with 100% client-side PDF processing, cookie disclosures, GDPR, CCPA, and Google AdSense compliance.',
+      'Read SimplePDF Privacy Policy covering 100% client-side PDF processing, zero file uploads, cookie disclosures, GDPR, CCPA, and Google AdSense compliance.',
     keywords: ['simplepdf privacy policy', 'client-side pdf privacy', 'gdpr pdf tool'],
     path: '/privacy',
   },
   '/terms': {
-    title: 'Terms of Service — SimplePDF',
-    description: 'Review the Terms of Service for using SimplePDF Merge PDF and Split PDF tools.',
+    title: 'Terms of Service — Free Online PDF Tools | SimplePDF',
+    description:
+      'Review the SimplePDF Terms of Service for using our free browser-based Merge PDF and Split PDF tools, user responsibilities, and copyright ownership.',
     keywords: ['simplepdf terms of service', 'terms and conditions'],
     path: '/terms',
   },
   '/disclaimer': {
-    title: 'Disclaimer — SimplePDF',
+    title: 'Legal Disclaimer — Free Online PDF Tools | SimplePDF',
     description:
-      'Read the SimplePDF Disclaimer covering tool accuracy, document backup responsibility, and third-party advertising.',
+      'Read the SimplePDF Disclaimer covering PDF tool accuracy, local browser document backup responsibility, external links, and third-party advertising.',
     keywords: ['simplepdf disclaimer', 'pdf tool disclaimer'],
     path: '/disclaimer',
   },
   '/cookies': {
-    title: 'Cookie Policy — SimplePDF',
+    title: 'Cookie Policy — Manage Your Preferences | SimplePDF',
     description:
-      'Understand how SimplePDF uses essential storage, analytics, and Google AdSense advertising cookies, and how to manage your preferences.',
+      'Understand how SimplePDF uses essential browser storage, analytics, and Google AdSense advertising cookies, and learn how to manage your preferences.',
     keywords: ['simplepdf cookie policy', 'manage cookies', 'adsense cookies'],
     path: '/cookies',
   },
   '/blog': {
-    title: 'PDF Guides & Tutorials — SimplePDF Blog',
+    title: 'PDF Guides & Tutorials — Merge & Split | SimplePDF',
     description:
-      'Step-by-step guides on how to merge PDF files, split PDF pages, and manage PDFs privately in your browser.',
+      'Read step-by-step PDF guides on how to merge PDF files, split PDF pages, and manage documents privately in your browser with zero server uploads.',
     keywords: ['pdf guides', 'how to merge pdf', 'how to split pdf', 'simplepdf blog'],
     path: '/blog',
   },
   '/faq': {
-    title: 'Frequently Asked Questions — SimplePDF',
+    title: 'Frequently Asked Questions — PDF Tools | SimplePDF',
     description:
-      'Answers to common questions about Merge PDF, Split PDF, file privacy, size limits, and browser support on SimplePDF.',
+      'Find answers to common questions about Merge PDF, Split PDF, 100% browser file privacy, 100MB size limits, and device compatibility on SimplePDF.',
     keywords: ['simplepdf faq', 'merge pdf faq', 'split pdf faq'],
     path: '/faq',
   },

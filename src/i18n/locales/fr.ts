@@ -123,7 +123,7 @@ export const FR: TranslationSet = {
     description: "Combinez plusieurs fichiers PDF en un seul document dans l'ordre souhaité.",
     longDescription:
       'Fusionnez vos fichiers PDF en ligne facilement. Organisez vos documents dans l’ordre voulu et créez un PDF unique avec 100% de confidentialité.',
-    seoTitle: 'Fusionner PDF Gratuit en Ligne — Combiner Plusieurs PDF | SimplePDF',
+    seoTitle: 'Fusionner PDF Gratuit en Ligne — Outil PDF | SimplePDF',
     seoDescription:
       'Fusionnez vos fichiers PDF gratuitement en ligne avec SimplePDF. Combinez plusieurs PDF en un document en quelques secondes, sans filigrane ni envoi serveur.',
     seoKeywords: [
@@ -176,7 +176,7 @@ export const FR: TranslationSet = {
     description: 'Extrayez des pages précises ou séparez chaque page en fichiers PDF individuels.',
     longDescription:
       'Divisez un PDF en pages séparées ou extrayez des plages personnalisées (ex. 1-3, 5, 8-10) en quelques secondes, 100% en local.',
-    seoTitle: 'Diviser PDF Gratuit en Ligne — Extraire des Pages PDF | SimplePDF',
+    seoTitle: 'Diviser PDF Gratuit en Ligne — Extraire Pages | SimplePDF',
     seoDescription:
       'Divisez vos fichiers PDF gratuitement en ligne avec SimplePDF. Extrayez des pages précises ou séparez chaque page en ZIP sans envoi serveur.',
     seoKeywords: [

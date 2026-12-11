@@ -242,9 +242,9 @@ const EN: TranslationSet = {
     description: 'Combine multiple PDF files into a single unified document in any order.',
     longDescription:
       'Merge PDF files online effortlessly. Drag and drop your documents, arrange them in the exact sequence you want, and combine multiple PDFs into one clean document with 100% in-browser privacy.',
-    seoTitle: 'Merge PDF Online Free — Combine Multiple PDF Files Into One | SimplePDF',
+    seoTitle: 'Merge PDF Online Free — Combine PDF Files | SimplePDF',
     seoDescription:
-      'Merge PDF files online for free with SimplePDF. Combine multiple PDFs into one document in seconds. Reorder pages, zero watermarks, and 100% private in-browser processing.',
+      'Merge PDF files online for free with SimplePDF. Combine multiple PDFs into one document in seconds with page reordering, zero watermarks, and local privacy.',
     seoKeywords: [
       'merge pdf',
       'combine pdf',
@@ -296,9 +296,9 @@ const EN: TranslationSet = {
     description: 'Separate one page, extract custom page ranges, or split every page into individual PDFs.',
     longDescription:
       'Split a PDF into individual pages or extract custom page ranges (e.g., 1-3, 5, 8-10) in seconds. Fast, free, and 100% private in-browser processing with zero file uploads.',
-    seoTitle: 'Split PDF Online Free — Extract Pages & Separate PDF Files | SimplePDF',
+    seoTitle: 'Split PDF Online Free — Extract PDF Pages | SimplePDF',
     seoDescription:
-      'Split PDF files online for free with SimplePDF. Extract specific pages, custom ranges, or split every page into separate PDFs in a ZIP. 100% private, zero uploads.',
+      'Split PDF files online for free with SimplePDF. Extract custom page ranges or split every page into separate PDFs in a ZIP — 100% private, zero uploads.',
     seoKeywords: [
       'split pdf',
       'extract pdf pages',
