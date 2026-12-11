@@ -89,7 +89,13 @@ function injectRouteMeta(template, seo, appHtml) {
     seo.schemas
   )}</script>`;
 
-  out = out.replace('</head>', `    ${hreflangTags}\n    ${jsonLdTag}\n  </head>`);
+  const homeFaqTag = seo.homeFaqSchema
+    ? `\n    <script id="simplepdf-home-faq-jsonld" type="application/ld+json">${JSON.stringify(
+        seo.homeFaqSchema
+      )}</script>`
+    : '';
+
+  out = out.replace('</head>', `    ${hreflangTags}\n    ${jsonLdTag}${homeFaqTag}\n  </head>`);
 
   // Inject pre-rendered HTML into <div id="root"></div>
   out = out.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
@@ -98,7 +104,20 @@ function injectRouteMeta(template, seo, appHtml) {
 }
 
 async function run() {
-  const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+  let template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+
+  // Inline the single Tailwind CSS bundle (~5.3 KiB gzipped) to eliminate render-blocking CSS with zero FOUC
+  const cssLinkMatch = template.match(
+    /<link\s+rel="stylesheet"[^>]*href="(\/assets\/index-[^"]+\.css)"[^>]*>/i
+  );
+  if (cssLinkMatch) {
+    const cssFile = path.join(distDir, cssLinkMatch[1].replace(/^\//, ''));
+    if (fs.existsSync(cssFile)) {
+      const cssContent = fs.readFileSync(cssFile, 'utf-8');
+      template = template.replace(cssLinkMatch[0], `<style>${cssContent}</style>`);
+    }
+  }
+
   const entryPath = pathToFileURL(path.join(ssrDir, 'entry-server.js')).href;
   const { render } = await import(entryPath);
 

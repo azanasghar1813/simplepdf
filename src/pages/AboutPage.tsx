@@ -1,5 +1,6 @@
 import React from 'react';
 import { LegalLayout } from '../components/legal/LegalLayout';
+import { AppLink } from '../components/common/AppLink';
 import { SITE_CONFIG } from '../config/site';
 import { ShieldCheck, Files, Scissors, Zap } from 'lucide-react';
 
@@ -60,9 +61,9 @@ export const AboutPage: React.FC<PageProps> = ({ onNavigate }) => {
         </h2>
         <p>
           We continuously improve {SITE_CONFIG.name} based on user feedback. Reach out anytime through our{' '}
-          <button onClick={() => onNavigate('/contact')} className="text-brand-600 font-semibold underline">
+          <AppLink to="/contact" onNavigate={onNavigate} className="text-brand-600 font-semibold underline">
             Contact Us
-          </button>{' '}
+          </AppLink>{' '}
           page or email us at{' '}
           <a href={`mailto:${SITE_CONFIG.supportEmail}`} className="text-brand-600 font-semibold underline">
             {SITE_CONFIG.supportEmail}

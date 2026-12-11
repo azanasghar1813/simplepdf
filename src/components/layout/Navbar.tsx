@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Files, Scissors, Menu, X } from 'lucide-react';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { AppLink } from '../common/AppLink';
 import { getTranslations } from '../../i18n/translations';
 import { parsePath, formatLocalizedPath } from '../../utils/url';
 
@@ -19,23 +20,22 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     { label: t.navSplitPdf, path: '/split-pdf', icon: Scissors },
   ];
 
-  const handleNav = (rawPath: string) => {
-    setMobileOpen(false);
-    onNavigate(formatLocalizedPath(rawPath, lang));
-  };
+  const closeMobile = () => setMobileOpen(false);
 
   return (
     <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-        <button
-          onClick={() => handleNav('/')}
+        <AppLink
+          to={formatLocalizedPath('/', lang)}
+          onNavigate={onNavigate}
+          onClick={closeMobile}
           className="flex items-center gap-2.5 group focus:outline-none shrink-0"
         >
-          <img src="/logo.svg" alt="SimplePDF" className="w-8 h-8 rounded-lg" />
+          <img src="/logo.svg" alt="" aria-hidden="true" className="w-8 h-8 rounded-lg" />
           <span className="text-xl font-extrabold tracking-tight text-slate-900">
             Simple<span className="text-brand-600">PDF</span>
           </span>
-        </button>
+        </AppLink>
 
         {/* Desktop Nav */}
         <nav className="hidden sm:flex items-center gap-2" aria-label="Main navigation">
@@ -43,9 +43,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             const IconComp = item.icon;
             const isActive = cleanPath === item.path;
             return (
-              <button
+              <AppLink
                 key={item.path}
-                onClick={() => handleNav(item.path)}
+                to={formatLocalizedPath(item.path, lang)}
+                onNavigate={onNavigate}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold transition-all ${
                   isActive
                     ? 'bg-brand-600 text-white shadow-sm shadow-brand-500/20'
@@ -54,12 +55,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               >
                 <IconComp className="w-4 h-4" />
                 <span>{item.label}</span>
-              </button>
+              </AppLink>
             );
           })}
 
-          <button
-            onClick={() => handleNav('/blog')}
+          <AppLink
+            to="/blog"
+            onNavigate={onNavigate}
             className={`px-3 py-2 rounded-xl text-sm font-semibold transition-colors ${
               cleanPath.startsWith('/blog')
                 ? 'text-brand-600 bg-brand-50'
@@ -67,10 +69,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             }`}
           >
             {t.navGuides}
-          </button>
+          </AppLink>
 
-          <button
-            onClick={() => handleNav('/about')}
+          <AppLink
+            to="/about"
+            onNavigate={onNavigate}
             className={`px-3 py-2 rounded-xl text-sm font-semibold transition-colors ${
               cleanPath === '/about'
                 ? 'text-brand-600 bg-brand-50'
@@ -78,10 +81,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             }`}
           >
             {t.navAbout}
-          </button>
+          </AppLink>
 
-          <button
-            onClick={() => handleNav('/contact')}
+          <AppLink
+            to="/contact"
+            onNavigate={onNavigate}
             className={`px-3 py-2 rounded-xl text-sm font-semibold transition-colors ${
               cleanPath === '/contact'
                 ? 'text-brand-600 bg-brand-50'
@@ -89,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             }`}
           >
             {t.navContact}
-          </button>
+          </AppLink>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -114,9 +118,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             const IconComp = item.icon;
             const isActive = cleanPath === item.path;
             return (
-              <button
+              <AppLink
                 key={item.path}
-                onClick={() => handleNav(item.path)}
+                to={formatLocalizedPath(item.path, lang)}
+                onNavigate={onNavigate}
+                onClick={closeMobile}
                 className={`w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-bold ${
                   isActive
                     ? 'bg-brand-600 text-white'
@@ -125,27 +131,33 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
               >
                 <IconComp className="w-4 h-4" />
                 <span>{item.label}</span>
-              </button>
+              </AppLink>
             );
           })}
-          <button
-            onClick={() => handleNav('/blog')}
-            className="w-full text-start px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100"
+          <AppLink
+            to="/blog"
+            onNavigate={onNavigate}
+            onClick={closeMobile}
+            className="block w-full text-start px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100"
           >
             {t.navGuides}
-          </button>
-          <button
-            onClick={() => handleNav('/about')}
-            className="w-full text-start px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100"
+          </AppLink>
+          <AppLink
+            to="/about"
+            onNavigate={onNavigate}
+            onClick={closeMobile}
+            className="block w-full text-start px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100"
           >
             {t.footerAbout}
-          </button>
-          <button
-            onClick={() => handleNav('/contact')}
-            className="w-full text-start px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100"
+          </AppLink>
+          <AppLink
+            to="/contact"
+            onNavigate={onNavigate}
+            onClick={closeMobile}
+            className="block w-full text-start px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100"
           >
             {t.footerContact}
-          </button>
+          </AppLink>
         </div>
       )}
     </header>

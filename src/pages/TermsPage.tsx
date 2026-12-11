@@ -1,5 +1,6 @@
 import React from 'react';
 import { LegalLayout } from '../components/legal/LegalLayout';
+import { AppLink } from '../components/common/AppLink';
 import { SITE_CONFIG } from '../config/site';
 
 interface PageProps {
@@ -17,9 +18,9 @@ export const TermsPage: React.FC<PageProps> = ({ onNavigate }) => {
         <h2 className="text-xl font-bold text-slate-900">1. Acceptance of Terms</h2>
         <p>
           By accessing or using <strong>{SITE_CONFIG.name}</strong> ({SITE_CONFIG.domain}), you agree to be bound by these Terms of Service and our{' '}
-          <button onClick={() => onNavigate('/privacy')} className="text-brand-600 font-semibold underline">
+          <AppLink to="/privacy" onNavigate={onNavigate} className="text-brand-600 font-semibold underline">
             Privacy Policy
-          </button>
+          </AppLink>
           . If you do not agree with these terms, please discontinue use of the website.
         </p>
       </section>

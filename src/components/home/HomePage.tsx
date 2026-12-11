@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { TOOLS } from '../../data/tools';
 import { Icon } from '../common/Icon';
+import { AppLink } from '../common/AppLink';
 import { getTranslations } from '../../i18n/translations';
 import { isRTL } from '../../i18n/languages';
 import { formatLocalizedPath } from '../../utils/url';
@@ -39,6 +40,9 @@ export const HomePage: React.FC<HomePageProps> = ({ currentLang, onSelectTool })
     },
   ];
 
+  const mergePath = formatLocalizedPath('/merge-pdf', currentLang);
+  const splitPath = formatLocalizedPath('/split-pdf', currentLang);
+
   return (
     <div className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-16">
@@ -62,9 +66,10 @@ export const HomePage: React.FC<HomePageProps> = ({ currentLang, onSelectTool })
         {/* Two Tool Cards */}
         <section aria-label="PDF Tools" className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {localizedCards.map((tool) => (
-            <button
+            <AppLink
               key={tool.id}
-              onClick={() => onSelectTool(formatLocalizedPath(tool.path, currentLang))}
+              to={formatLocalizedPath(tool.path, currentLang)}
+              onNavigate={onSelectTool}
               className={`group ${rtl ? 'text-right' : 'text-left'} bg-white rounded-3xl border border-slate-200 p-7 sm:p-8 shadow-soft hover:shadow-soft-lg hover:border-brand-300 transition-all flex flex-col justify-between space-y-6`}
             >
               <div className="space-y-4">
@@ -88,7 +93,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currentLang, onSelectTool })
                 </span>
                 <DirArrow className="w-4 h-4 transition-transform" />
               </div>
-            </button>
+            </AppLink>
           ))}
         </section>
 
@@ -130,7 +135,15 @@ export const HomePage: React.FC<HomePageProps> = ({ currentLang, onSelectTool })
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="space-y-3">
-              <h3 className="text-lg font-extrabold text-slate-900">{t.howMergeHelps}</h3>
+              <h3 className="text-lg font-extrabold text-slate-900">
+                <AppLink
+                  to={mergePath}
+                  onNavigate={onSelectTool}
+                  className="hover:text-brand-600 transition-colors"
+                >
+                  {t.howMergeHelps}
+                </AppLink>
+              </h3>
               <p className="text-sm text-slate-600 leading-relaxed">{t.mergeTool.whatItDoes}</p>
               <ul className="space-y-2 pt-1">
                 {t.mergeTool.features.slice(0, 3).map((item, i) => (
@@ -143,7 +156,15 @@ export const HomePage: React.FC<HomePageProps> = ({ currentLang, onSelectTool })
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-lg font-extrabold text-slate-900">{t.howSplitHelps}</h3>
+              <h3 className="text-lg font-extrabold text-slate-900">
+                <AppLink
+                  to={splitPath}
+                  onNavigate={onSelectTool}
+                  className="hover:text-brand-600 transition-colors"
+                >
+                  {t.howSplitHelps}
+                </AppLink>
+              </h3>
               <p className="text-sm text-slate-600 leading-relaxed">{t.splitTool.whatItDoes}</p>
               <ul className="space-y-2 pt-1">
                 {t.splitTool.features.slice(0, 3).map((item, i) => (
@@ -159,9 +180,19 @@ export const HomePage: React.FC<HomePageProps> = ({ currentLang, onSelectTool })
 
         {/* Home FAQs */}
         <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-5">
-          <div className="flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-brand-600" />
-            <h2 className="text-xl font-extrabold text-slate-900">{t.faqHeading}</h2>
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <HelpCircle className="w-5 h-5 text-brand-600" />
+              <h2 className="text-xl font-extrabold text-slate-900">{t.faqHeading}</h2>
+            </div>
+
+            <AppLink
+              to="/faq"
+              onNavigate={onSelectTool}
+              className="text-xs font-bold text-brand-600 hover:text-brand-700 hover:underline shrink-0"
+            >
+              {t.footerFaqs}
+            </AppLink>
           </div>
 
           <div className="space-y-3">
@@ -171,6 +202,7 @@ export const HomePage: React.FC<HomePageProps> = ({ currentLang, onSelectTool })
                 <div key={idx} className="border border-slate-200 rounded-2xl overflow-hidden">
                   <button
                     type="button"
+                    aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className={`w-full px-5 py-4 ${rtl ? 'text-right' : 'text-left'} flex items-center justify-between gap-4 bg-slate-50/60 hover:bg-slate-50 transition-colors`}
                   >
@@ -181,11 +213,13 @@ export const HomePage: React.FC<HomePageProps> = ({ currentLang, onSelectTool })
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <div className="px-5 py-4 text-sm text-slate-600 leading-relaxed bg-white border-t border-slate-100">
-                      {faq.answer}
-                    </div>
-                  )}
+                  <div
+                    className={`px-5 py-4 text-sm text-slate-600 leading-relaxed bg-white border-t border-slate-100 ${
+                      isOpen ? '' : 'hidden'
+                    }`}
+                  >
+                    {faq.answer}
+                  </div>
                 </div>
               );
             })}

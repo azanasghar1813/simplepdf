@@ -1,8 +1,19 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { HomePage } from './components/home/HomePage';
+import { ToolWorkspace } from './components/tools/ToolWorkspace';
+import { BlogPage } from './pages/BlogPage';
+import { BlogPostPage } from './pages/BlogPostPage';
+import { FaqPage } from './pages/FaqPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { PrivacyPage } from './pages/PrivacyPage';
+import { TermsPage } from './pages/TermsPage';
+import { DisclaimerPage } from './pages/DisclaimerPage';
+import { CookiesPage } from './pages/CookiesPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { SEOHead } from './components/common/SEOHead';
 import { CookieConsent } from './components/common/CookieConsent';
 import { TOOLS } from './data/tools';
@@ -10,50 +21,16 @@ import { BLOG_POSTS } from './data/blogPosts';
 import { parsePath, formatLocalizedPath } from './utils/url';
 import { isRTL } from './i18n/languages';
 
-const ToolWorkspace = lazy(() =>
-  import('./components/tools/ToolWorkspace').then((m) => ({ default: m.ToolWorkspace }))
-);
-const BlogPage = lazy(() =>
-  import('./pages/BlogPage').then((m) => ({ default: m.BlogPage }))
-);
-const BlogPostPage = lazy(() =>
-  import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage }))
-);
-const FaqPage = lazy(() =>
-  import('./pages/FaqPage').then((m) => ({ default: m.FaqPage }))
-);
-const AboutPage = lazy(() =>
-  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
-);
-const ContactPage = lazy(() =>
-  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
-);
-const PrivacyPage = lazy(() =>
-  import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage }))
-);
-const TermsPage = lazy(() =>
-  import('./pages/TermsPage').then((m) => ({ default: m.TermsPage }))
-);
-const DisclaimerPage = lazy(() =>
-  import('./pages/DisclaimerPage').then((m) => ({ default: m.DisclaimerPage }))
-);
-const CookiesPage = lazy(() =>
-  import('./pages/CookiesPage').then((m) => ({ default: m.CookiesPage }))
-);
-const NotFoundPage = lazy(() =>
-  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
-);
+interface AppProps {
+  initialPath?: string;
+}
 
-const PageFallback: React.FC = () => (
-  <div className="min-h-[50vh] flex flex-col items-center justify-center p-8 space-y-3">
-    <div className="w-9 h-9 rounded-full border-3 border-slate-200 border-t-brand-600 animate-spin" />
-    <span className="text-xs font-semibold text-slate-400">Loading...</span>
-  </div>
-);
-
-export default function App() {
+export default function App({ initialPath }: AppProps) {
   const [currentPath, setCurrentPath] = useState<string>(() => {
-    return window.location.pathname || '/';
+    if (typeof window !== 'undefined') {
+      return window.location.pathname || '/';
+    }
+    return initialPath || '/';
   });
 
   useEffect(() => {
@@ -127,9 +104,7 @@ export default function App() {
       <SEOHead tool={currentTool} blogPost={currentBlogPost} currentPath={currentPath} />
       <Navbar currentPath={currentPath} onNavigate={navigateTo} />
 
-      <main className="flex-1">
-        <Suspense fallback={<PageFallback />}>{renderPage()}</Suspense>
-      </main>
+      <main className="flex-1">{renderPage()}</main>
 
       <Footer currentLang={lang} onNavigate={navigateTo} />
       <CookieConsent currentLang={lang} onNavigate={navigateTo} />

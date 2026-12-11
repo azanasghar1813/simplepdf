@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Cookie, X } from 'lucide-react';
+import { AppLink } from './AppLink';
 import { getTranslations } from '../../i18n/translations';
 import { formatLocalizedPath } from '../../utils/url';
 
@@ -49,19 +50,21 @@ export const CookieConsent: React.FC<CookieConsentProps> = ({ currentLang, onNav
         </div>
         <div className="text-xs sm:text-sm text-slate-600 leading-relaxed">
           {t.cookieText}{' '}
-          <button
-            onClick={() => onNavigate(formatLocalizedPath('/cookies', currentLang))}
+          <AppLink
+            to={formatLocalizedPath('/cookies', currentLang)}
+            onNavigate={onNavigate}
             className="text-brand-600 font-semibold underline hover:text-brand-700"
           >
             {t.cookiePolicyLink}
-          </button>{' '}
+          </AppLink>{' '}
           •{' '}
-          <button
-            onClick={() => onNavigate(formatLocalizedPath('/privacy', currentLang))}
+          <AppLink
+            to={formatLocalizedPath('/privacy', currentLang)}
+            onNavigate={onNavigate}
             className="text-brand-600 font-semibold underline hover:text-brand-700"
           >
             {t.privacyPolicyLink}
-          </button>
+          </AppLink>
         </div>
       </div>
 

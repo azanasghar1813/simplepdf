@@ -68,6 +68,17 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ tool, blogPost, currentPath })
     script.type = 'application/ld+json';
     script.text = JSON.stringify(seo.schemas);
     document.head.appendChild(script);
+
+    const existingHomeFaq = document.getElementById('simplepdf-home-faq-jsonld');
+    if (existingHomeFaq) existingHomeFaq.remove();
+
+    if (seo.homeFaqSchema) {
+      const faqScript = document.createElement('script');
+      faqScript.id = 'simplepdf-home-faq-jsonld';
+      faqScript.type = 'application/ld+json';
+      faqScript.text = JSON.stringify(seo.homeFaqSchema);
+      document.head.appendChild(faqScript);
+    }
   }, [tool, blogPost, currentPath]);
 
   return null;

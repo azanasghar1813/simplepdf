@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/site';
+import { AppLink } from '../common/AppLink';
 
 interface LegalLayoutProps {
   title: string;
@@ -18,13 +19,14 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({
   return (
     <div className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto space-y-6">
-        <button
-          onClick={() => onNavigate('/')}
+        <AppLink
+          to="/"
+          onNavigate={onNavigate}
           className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-brand-600 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Home</span>
-        </button>
+        </AppLink>
 
         <article className="bg-white rounded-3xl border border-slate-200 shadow-soft p-6 sm:p-10 space-y-8">
           <header className="border-b border-slate-100 pb-6 space-y-2">

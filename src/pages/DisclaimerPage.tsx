@@ -1,5 +1,6 @@
 import React from 'react';
 import { LegalLayout } from '../components/legal/LegalLayout';
+import { AppLink } from '../components/common/AppLink';
 import { SITE_CONFIG } from '../config/site';
 
 interface PageProps {
@@ -38,9 +39,9 @@ export const DisclaimerPage: React.FC<PageProps> = ({ onNavigate }) => {
         <h2 className="text-xl font-bold text-slate-900">4. Contact</h2>
         <p>
           If you notice any issue or have questions about this Disclaimer, please reach out via our{' '}
-          <button onClick={() => onNavigate('/contact')} className="text-brand-600 font-semibold underline">
+          <AppLink to="/contact" onNavigate={onNavigate} className="text-brand-600 font-semibold underline">
             Contact Us
-          </button>{' '}
+          </AppLink>{' '}
           page.
         </p>
       </section>

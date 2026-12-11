@@ -1,6 +1,7 @@
 import React from 'react';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { formatLocalizedPath } from '../utils/url';
+import { AppLink } from '../components/common/AppLink';
 import { BookOpen, Clock, ArrowRight, ArrowLeft } from 'lucide-react';
 
 interface BlogPageProps {
@@ -12,13 +13,14 @@ export const BlogPage: React.FC<BlogPageProps> = ({ currentLang, onNavigate }) =
   return (
     <div className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto space-y-8">
-        <button
-          onClick={() => onNavigate(formatLocalizedPath('/', currentLang))}
+        <AppLink
+          to={formatLocalizedPath('/', currentLang)}
+          onNavigate={onNavigate}
           className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-brand-600 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Home</span>
-        </button>
+        </AppLink>
 
         <header className="space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">
@@ -50,32 +52,35 @@ export const BlogPage: React.FC<BlogPageProps> = ({ currentLang, onNavigate }) =
                 </div>
 
                 <h2 className="text-xl font-extrabold text-slate-900 leading-snug">
-                  <button
-                    onClick={() => onNavigate(`/blog/${post.slug}`)}
+                  <AppLink
+                    to={`/blog/${post.slug}`}
+                    onNavigate={onNavigate}
                     className="text-left hover:text-brand-600 transition-colors"
                   >
                     {post.title}
-                  </button>
+                  </AppLink>
                 </h2>
 
                 <p className="text-sm text-slate-600 leading-relaxed">{post.excerpt}</p>
               </div>
 
               <div className="pt-2 flex items-center justify-between border-t border-slate-100">
-                <button
-                  onClick={() => onNavigate(`/blog/${post.slug}`)}
+                <AppLink
+                  to={`/blog/${post.slug}`}
+                  onNavigate={onNavigate}
                   className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700"
                 >
                   <span>Read Guide</span>
                   <ArrowRight className="w-4 h-4" />
-                </button>
+                </AppLink>
 
-                <button
-                  onClick={() => onNavigate(formatLocalizedPath(post.targetToolPath, currentLang))}
+                <AppLink
+                  to={formatLocalizedPath(post.targetToolPath, currentLang)}
+                  onNavigate={onNavigate}
                   className="text-xs font-bold text-slate-500 hover:text-slate-900"
                 >
                   {post.targetToolName}
-                </button>
+                </AppLink>
               </div>
             </article>
           ))}

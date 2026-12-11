@@ -3,6 +3,7 @@ import { ALL_LANGUAGES, getPublishedLanguages, isRTL } from '../../i18n/language
 import { parsePath, getEquivalentPath } from '../../utils/url';
 import { ChevronDown, Check } from 'lucide-react';
 import { FlagIcon } from '../common/FlagIcon';
+import { AppLink } from '../common/AppLink';
 
 interface LanguageSwitcherProps {
   currentPath: string;
@@ -78,7 +79,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         <span className="font-semibold text-slate-800 max-w-[72px] sm:max-w-none truncate">
           {currentLangDef.nativeName}
         </span>
-        <span className="hidden sm:inline-block text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200">
+        <span className="hidden sm:inline-block text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
           {currentLangDef.code.toUpperCase()}
         </span>
         <ChevronDown
@@ -104,9 +105,12 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
           <div className="max-h-72 overflow-y-auto space-y-0.5 px-1">
             {publishedLangs.map((lang) => {
               const isSelected = lang.code === currentLang;
+              const equivalentPath = getEquivalentPath(currentPath, lang.code);
               return (
-                <button
+                <AppLink
                   key={lang.code}
+                  to={equivalentPath}
+                  onNavigate={onNavigate}
                   role="option"
                   aria-selected={isSelected}
                   onClick={() => handleSelectLanguage(lang.code)}
@@ -129,7 +133,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
                   </div>
 
                   {isSelected && <Check className="w-4 h-4 text-brand-600 flex-shrink-0" />}
-                </button>
+                </AppLink>
               );
             })}
           </div>

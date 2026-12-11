@@ -18,6 +18,7 @@ export interface ResolvedSEO {
   ogImage: string;
   hreflangs: { lang: string; href: string }[];
   schemas: Record<string, unknown>[];
+  homeFaqSchema: Record<string, unknown> | null;
   isNotFound: boolean;
 }
 
@@ -249,6 +250,22 @@ export function resolveSEO(
     });
   }
 
+  const homeFaqSchema: Record<string, unknown> | null =
+    isHome && t.homeFaqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: t.homeFaqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
+
   return {
     lang,
     dir: rtl ? 'rtl' : 'ltr',
@@ -263,6 +280,7 @@ export function resolveSEO(
     ogImage: `${SITE_CONFIG.domain}/og-cover.png`,
     hreflangs,
     schemas,
+    homeFaqSchema,
     isNotFound,
   };
 }

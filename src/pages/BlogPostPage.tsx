@@ -1,6 +1,7 @@
 import React from 'react';
 import { BlogPost } from '../data/blogPosts';
 import { formatLocalizedPath } from '../utils/url';
+import { AppLink } from '../components/common/AppLink';
 import { ArrowLeft, ArrowRight, Clock, CheckCircle2, Sparkles } from 'lucide-react';
 
 interface BlogPostPageProps {
@@ -13,13 +14,14 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ post, currentLang, o
   return (
     <div className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto space-y-6">
-        <button
-          onClick={() => onNavigate('/blog')}
+        <AppLink
+          to="/blog"
+          onNavigate={onNavigate}
           className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-brand-600 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to All Guides</span>
-        </button>
+        </AppLink>
 
         <article className="bg-white rounded-3xl border border-slate-200 shadow-soft p-6 sm:p-10 space-y-8">
           <header className="space-y-3 border-b border-slate-100 pb-6">
@@ -99,13 +101,14 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ post, currentLang, o
               </p>
             </div>
 
-            <button
-              onClick={() => onNavigate(formatLocalizedPath(post.targetToolPath, currentLang))}
+            <AppLink
+              to={formatLocalizedPath(post.targetToolPath, currentLang)}
+              onNavigate={onNavigate}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition-colors shrink-0"
             >
               <span>{post.targetToolName}</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </AppLink>
           </div>
         </article>
       </div>

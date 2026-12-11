@@ -1,5 +1,6 @@
 import React from 'react';
 import { LegalLayout } from '../components/legal/LegalLayout';
+import { AppLink } from '../components/common/AppLink';
 import { SITE_CONFIG } from '../config/site';
 
 interface PageProps {
@@ -93,9 +94,9 @@ export const PrivacyPage: React.FC<PageProps> = ({ onNavigate }) => {
             {SITE_CONFIG.privacyEmail}
           </a>{' '}
           or via our{' '}
-          <button onClick={() => onNavigate('/contact')} className="text-brand-600 font-semibold underline">
+          <AppLink to="/contact" onNavigate={onNavigate} className="text-brand-600 font-semibold underline">
             Contact Us
-          </button>{' '}
+          </AppLink>{' '}
           page.
         </p>
       </section>

@@ -2,17 +2,10 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ToolMeta, UploadedFileItem, ProcessingResult } from '../../types';
 import { TOOLS } from '../../data/tools';
 import { Icon } from '../common/Icon';
+import { AppLink } from '../common/AppLink';
 import { getTranslations } from '../../i18n/translations';
 import { isRTL } from '../../i18n/languages';
 import { formatLocalizedPath } from '../../utils/url';
-import {
-  mergePdfFiles,
-  splitPdfFile,
-  splitPdfAllPagesToZip,
-  parsePageRanges,
-  getPdfPageCount,
-  renderPdfThumbnail,
-} from '../../services/pdfService';
 import {
   UploadCloud,
   File as FileIcon,
@@ -121,19 +114,23 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
     }
 
     validFiles.forEach((item) => {
-      renderPdfThumbnail(item.file).then((thumb) => {
-        if (thumb) {
-          setFiles((prev) =>
-            prev.map((pf) => (pf.id === item.id ? { ...pf, previewUrl: thumb } : pf))
-          );
-        }
-      });
+      import('../../services/pdfService')
+        .then(({ renderPdfThumbnail, getPdfPageCount }) => {
+          renderPdfThumbnail(item.file).then((thumb) => {
+            if (thumb) {
+              setFiles((prev) =>
+                prev.map((pf) => (pf.id === item.id ? { ...pf, previewUrl: thumb } : pf))
+              );
+            }
+          });
 
-      getPdfPageCount(item.file)
-        .then((pageCount) => {
-          setFiles((prev) =>
-            prev.map((pf) => (pf.id === item.id ? { ...pf, pageCount } : pf))
-          );
+          getPdfPageCount(item.file)
+            .then((pageCount) => {
+              setFiles((prev) =>
+                prev.map((pf) => (pf.id === item.id ? { ...pf, pageCount } : pf))
+              );
+            })
+            .catch(() => {});
         })
         .catch(() => {});
     });
@@ -194,6 +191,12 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
     setErrorMessage('');
 
     try {
+      const {
+        mergePdfFiles,
+        splitPdfFile,
+        splitPdfAllPagesToZip,
+        parsePageRanges,
+      } = await import('../../services/pdfService');
       let outputBlob: Blob;
       let outputName: string;
       const originalTotalSize = files.reduce((acc, f) => acc + f.size, 0);
@@ -259,24 +262,26 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
         {/* Back & Tool Header */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <button
-              onClick={() => onNavigate(formatLocalizedPath('/', currentLang))}
+            <AppLink
+              to={formatLocalizedPath('/', currentLang)}
+              onNavigate={onNavigate}
               className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-brand-600 transition-colors"
             >
               <BackArrow className="w-3.5 h-3.5" />
               <span>{t.backToHome}</span>
-            </button>
+            </AppLink>
 
             {otherTool && (
-              <button
-                onClick={() => onNavigate(formatLocalizedPath(otherTool.path, currentLang))}
+              <AppLink
+                to={formatLocalizedPath(otherTool.path, currentLang)}
+                onNavigate={onNavigate}
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:text-brand-700 transition-colors"
               >
                 <span>
                   {t.switchTo} {otherToolName}
                 </span>
                 <NextArrow className="w-3.5 h-3.5" />
-              </button>
+              </AppLink>
             )}
           </div>
 
@@ -612,6 +617,22 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
           )}
         </div>
 
+        {/* In-content cross-link */}
+        {otherTool && (
+          <div className="text-center text-xs sm:text-sm text-slate-500">
+            <AppLink
+              to={formatLocalizedPath(otherTool.path, currentLang)}
+              onNavigate={onNavigate}
+              className="inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700 hover:underline"
+            >
+              <span>
+                {t.switchTo} {otherToolName}
+              </span>
+              <NextArrow className="w-3.5 h-3.5" />
+            </AppLink>
+          </div>
+        )}
+
         {/* SEO & Educational Guide Section */}
         <section aria-label={`${localizedTool.name} Guide`} className="space-y-8">
           <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-4">
@@ -696,6 +717,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
                   <div key={idx} className="border border-slate-200 rounded-2xl overflow-hidden">
                     <button
                       type="button"
+                      aria-expanded={isOpen}
                       onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                       className={`w-full px-5 py-4 ${rtl ? 'text-right' : 'text-left'} flex items-center justify-between gap-4 bg-slate-50/60 hover:bg-slate-50 transition-colors`}
                     >
@@ -706,11 +728,13 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
                         }`}
                       />
                     </button>
-                    {isOpen && (
-                      <div className="px-5 py-4 text-sm text-slate-600 leading-relaxed bg-white border-t border-slate-100">
-                        {faq.answer}
-                      </div>
-                    )}
+                    <div
+                      className={`px-5 py-4 text-sm text-slate-600 leading-relaxed bg-white border-t border-slate-100 ${
+                        isOpen ? '' : 'hidden'
+                      }`}
+                    >
+                      {faq.answer}
+                    </div>
                   </div>
                 );
               })}

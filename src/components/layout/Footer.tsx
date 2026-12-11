@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/site';
+import { AppLink } from '../common/AppLink';
 import { getTranslations } from '../../i18n/translations';
 import { formatLocalizedPath } from '../../utils/url';
 
@@ -11,19 +12,22 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ currentLang, onNavigate }) => {
   const t = getTranslations(currentLang);
-  const go = (rawPath: string) => onNavigate(formatLocalizedPath(rawPath, currentLang));
 
   return (
     <footer className="bg-white border-t border-slate-200 mt-auto">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-sm">
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <img src="/logo.svg" alt="SimplePDF" className="w-7 h-7 rounded-lg" />
+            <AppLink
+              to={formatLocalizedPath('/', currentLang)}
+              onNavigate={onNavigate}
+              className="inline-flex items-center gap-2"
+            >
+              <img src="/logo.svg" alt="" aria-hidden="true" className="w-7 h-7 rounded-lg" />
               <span className="text-lg font-extrabold text-slate-900">
                 Simple<span className="text-brand-600">PDF</span>
               </span>
-            </div>
+            </AppLink>
             <p className="text-xs text-slate-500 leading-relaxed max-w-xs">{t.footerTagline}</p>
           </div>
 
@@ -33,44 +37,49 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onNavigate }) => {
             </h2>
             <ul className="space-y-2 text-xs text-slate-600">
               <li>
-                <button
-                  onClick={() => go('/merge-pdf')}
+                <AppLink
+                  to={formatLocalizedPath('/merge-pdf', currentLang)}
+                  onNavigate={onNavigate}
                   className="hover:text-brand-600 font-medium transition-colors"
                 >
                   {t.navMergePdf}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  onClick={() => go('/split-pdf')}
+                <AppLink
+                  to={formatLocalizedPath('/split-pdf', currentLang)}
+                  onNavigate={onNavigate}
                   className="hover:text-brand-600 font-medium transition-colors"
                 >
                   {t.navSplitPdf}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('/blog/how-to-merge-pdf')}
+                <AppLink
+                  to="/blog/how-to-merge-pdf"
+                  onNavigate={onNavigate}
                   className="hover:text-brand-600 font-medium transition-colors"
                 >
                   {t.footerHowToMerge}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('/blog/how-to-split-pdf')}
+                <AppLink
+                  to="/blog/how-to-split-pdf"
+                  onNavigate={onNavigate}
                   className="hover:text-brand-600 font-medium transition-colors"
                 >
                   {t.footerHowToSplit}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('/faq')}
+                <AppLink
+                  to="/faq"
+                  onNavigate={onNavigate}
                   className="hover:text-brand-600 font-medium transition-colors"
                 >
                   {t.footerFaqs}
-                </button>
+                </AppLink>
               </li>
             </ul>
           </div>
@@ -81,52 +90,58 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onNavigate }) => {
             </h2>
             <ul className="grid grid-cols-2 gap-2 text-xs text-slate-600">
               <li>
-                <button
-                  onClick={() => go('/about')}
+                <AppLink
+                  to="/about"
+                  onNavigate={onNavigate}
                   className="hover:text-brand-600 font-medium transition-colors"
                 >
                   {t.footerAbout}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  onClick={() => go('/contact')}
+                <AppLink
+                  to="/contact"
+                  onNavigate={onNavigate}
                   className="hover:text-brand-600 font-medium transition-colors"
                 >
                   {t.footerContact}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  onClick={() => go('/privacy')}
+                <AppLink
+                  to="/privacy"
+                  onNavigate={onNavigate}
                   className="hover:text-brand-600 font-medium transition-colors"
                 >
                   {t.footerPrivacy}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  onClick={() => go('/terms')}
+                <AppLink
+                  to="/terms"
+                  onNavigate={onNavigate}
                   className="hover:text-brand-600 font-medium transition-colors"
                 >
                   {t.footerTerms}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  onClick={() => go('/disclaimer')}
+                <AppLink
+                  to="/disclaimer"
+                  onNavigate={onNavigate}
                   className="hover:text-brand-600 font-medium transition-colors"
                 >
                   {t.footerDisclaimer}
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button
-                  onClick={() => go('/cookies')}
+                <AppLink
+                  to="/cookies"
+                  onNavigate={onNavigate}
                   className="hover:text-brand-600 font-medium transition-colors"
                 >
                   {t.footerCookies}
-                </button>
+                </AppLink>
               </li>
             </ul>
           </div>
@@ -134,7 +149,7 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onNavigate }) => {
 
         <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <span>
-            &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. {t.footerRights}
+            &copy; 2026 {SITE_CONFIG.name}. {t.footerRights}
           </span>
           <div className="flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />

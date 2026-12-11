@@ -1,5 +1,6 @@
 import React from 'react';
 import { FileQuestion, ArrowLeft } from 'lucide-react';
+import { AppLink } from '../components/common/AppLink';
 
 interface NotFoundPageProps {
   onNavigate: (path: string) => void;
@@ -19,25 +20,28 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <button
-            onClick={() => onNavigate('/')}
+          <AppLink
+            to="/"
+            onNavigate={onNavigate}
             className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Home</span>
-          </button>
-          <button
-            onClick={() => onNavigate('/merge-pdf')}
+          </AppLink>
+          <AppLink
+            to="/merge-pdf"
+            onNavigate={onNavigate}
             className="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-bold transition-colors"
           >
             Merge PDF
-          </button>
-          <button
-            onClick={() => onNavigate('/split-pdf')}
+          </AppLink>
+          <AppLink
+            to="/split-pdf"
+            onNavigate={onNavigate}
             className="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-bold transition-colors"
           >
             Split PDF
-          </button>
+          </AppLink>
         </div>
       </div>
     </div>
