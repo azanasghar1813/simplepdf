@@ -45,6 +45,7 @@ export interface TranslationSet {
   whyFreeDesc: string;
   guideHeading: string;
   guideSubheading: string;
+  guideIntroExtra: string;
   howMergeHelps: string;
   howSplitHelps: string;
   faqHeading: string;
@@ -168,6 +169,8 @@ const EN: TranslationSet = {
   guideHeading: 'Everything You Need to Organize PDF Documents',
   guideSubheading:
     'SimplePDF focuses on the two most essential PDF workflows—combining multiple PDF files and splitting large PDFs—without bloated menus or privacy risks.',
+  guideIntroExtra:
+    'SimplePDF is simple PDF software for everyday document tasks. Whether you need a basic PDF split and merge for a job application, school assignment, or office report, you can split and merge PDF files online in seconds — right in your browser, with zero server uploads.',
   howMergeHelps: 'How Merge PDF Helps You',
   howSplitHelps: 'How Split PDF Helps You',
   faqHeading: 'Frequently Asked Questions',
@@ -191,6 +194,16 @@ const EN: TranslationSet = {
       question: 'Does SimplePDF work on mobile phones, Mac, and Windows?',
       answer:
         'Yes. SimplePDF works in any modern browser—Chrome, Safari, Edge, or Firefox—on Windows, macOS, Linux, Android, and iOS without installing any software.',
+    },
+    {
+      question: 'What is a basic PDF split and merge tool?',
+      answer:
+        'A basic PDF split and merge tool lets you do the two most common PDF tasks: combine several PDF files into one document, or extract specific pages from a single PDF. SimplePDF covers both basics in your browser — no installation, no sign-up, and your files never leave your device.',
+    },
+    {
+      question: 'Can I split and merge PDF files online for free?',
+      answer:
+        'Yes. With SimplePDF you can split and merge PDF files online completely free, with no watermarks and no file uploads. Everything runs locally in your browser, so it works on Windows, Mac, Android, and iOS.',
     },
   ],
   backToHome: 'Back to Home',

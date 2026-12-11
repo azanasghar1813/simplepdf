@@ -74,6 +74,15 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onNavigate }) => {
               </li>
               <li>
                 <AppLink
+                  to="/blog/pdf-split-and-merge-basic-guide"
+                  onNavigate={onNavigate}
+                  className="hover:text-brand-600 font-medium transition-colors"
+                >
+                  PDF Split &amp; Merge Guide
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
                   to="/faq"
                   onNavigate={onNavigate}
                   className="hover:text-brand-600 font-medium transition-colors"

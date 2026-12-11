@@ -51,6 +51,8 @@ export const PT: TranslationSet = {
   guideHeading: 'Tudo o que Você Precisa para Organizar PDFs',
   guideSubheading:
     'O SimplePDF foca nos dois fluxos essenciais de PDF—juntar arquivos e dividir páginas—sem menus pesados nem riscos de privacidade.',
+  guideIntroExtra:
+    'O SimplePDF é um software PDF simples para tarefas diárias com documentos. Seja para dividir e juntar PDFs de forma básica em uma candidatura de emprego, trabalho escolar ou relatório de escritório, você pode dividir e juntar arquivos PDF online em segundos — direto no navegador, sem envios ao servidor.',
   howMergeHelps: 'Como o Juntar PDF Ajuda Você',
   howSplitHelps: 'Como o Dividir PDF Ajuda Você',
   faqHeading: 'Perguntas Frequentes',
@@ -74,6 +76,16 @@ export const PT: TranslationSet = {
       question: 'O SimplePDF funciona no celular, Mac e Windows?',
       answer:
         'Sim. Funciona em qualquer navegador moderno (Chrome, Safari, Edge, Firefox) no Windows, macOS, Linux, Android e iOS sem instalar nada.',
+    },
+    {
+      question: 'O que é uma ferramenta básica para dividir e juntar PDF?',
+      answer:
+        'Uma ferramenta básica para dividir e juntar PDF permite realizar as duas tarefas mais comuns: combinar vários arquivos PDF em um único documento ou extrair páginas específicas de um PDF. O SimplePDF oferece ambas as funções no navegador — sem instalação, sem cadastro e seus arquivos nunca saem do dispositivo.',
+    },
+    {
+      question: 'Posso dividir e juntar arquivos PDF online gratuitamente?',
+      answer:
+        'Sim. Com o SimplePDF você pode dividir e juntar arquivos PDF online totalmente grátis, sem marcas d’água e sem uploads. Tudo roda localmente no seu navegador, funcionando no Windows, Mac, Android e iOS.',
     },
   ],
   backToHome: 'Voltar ao Início',

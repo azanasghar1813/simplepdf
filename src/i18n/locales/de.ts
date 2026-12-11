@@ -50,6 +50,8 @@ export const DE: TranslationSet = {
   guideHeading: 'Alles zum Organisieren Ihrer PDF-Dokumente',
   guideSubheading:
     'SimplePDF konzentriert sich auf die zwei wichtigsten PDF-Aufgaben—Zusammenfügen und Teilen—ohne unnötigen Ballast oder Datenschutzrisiken.',
+  guideIntroExtra:
+    'SimplePDF ist eine einfache PDF-Software für alltägliche Dokumentaufgaben. Ob Sie ein einfaches PDF-Teilen und -Zusammenfügen für eine Bewerbung, eine Schulaufgabe oder einen Bürobericht benötigen – Sie können PDF-Dateien in Sekunden online im Browser teilen und zusammenfügen, ganz ohne Server-Upload.',
   howMergeHelps: 'So hilft Ihnen PDF zusammenfügen',
   howSplitHelps: 'So hilft Ihnen PDF teilen',
   faqHeading: 'Häufig gestellte Fragen',
@@ -73,6 +75,16 @@ export const DE: TranslationSet = {
       question: 'Funktioniert SimplePDF auf Smartphone, Mac und Windows?',
       answer:
         'Ja. SimplePDF läuft in jedem modernen Browser (Chrome, Safari, Edge, Firefox) auf Windows, macOS, Linux, Android und iOS ohne Installation.',
+    },
+    {
+      question: 'Was ist ein einfaches Tool zum Teilen und Zusammenfügen von PDFs?',
+      answer:
+        'Ein einfaches Tool zum Teilen und Zusammenfügen von PDFs erledigt die zwei häufigsten Aufgaben: mehrere PDF-Dateien zu einem Dokument verbinden oder bestimmte Seiten aus einem PDF extrahieren. SimplePDF bietet beide Grundfunktionen im Browser – ohne Installation, ohne Anmeldung, und Ihre Dateien verlassen niemals Ihr Gerät.',
+    },
+    {
+      question: 'Kann ich PDF-Dateien kostenlos online teilen und zusammenfügen?',
+      answer:
+        'Ja. Mit SimplePDF können Sie PDF-Dateien völlig kostenlos online teilen und zusammenfügen – ohne Wasserzeichen und ohne Datei-Uploads. Alles läuft lokal im Browser auf Windows, Mac, Android und iOS.',
     },
   ],
   backToHome: 'Zurück zur Startseite',

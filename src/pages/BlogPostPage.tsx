@@ -11,6 +11,37 @@ interface BlogPostPageProps {
 }
 
 export const BlogPostPage: React.FC<BlogPostPageProps> = ({ post, currentLang, onNavigate }) => {
+  const renderWithToolLinks = (text: string) => {
+    const parts = text.split(/(Merge PDF tool|Split PDF tool)/g);
+    return parts.map((part, idx) => {
+      if (part === 'Merge PDF tool') {
+        return (
+          <AppLink
+            key={idx}
+            to={formatLocalizedPath('/merge-pdf', currentLang)}
+            onNavigate={onNavigate}
+            className="text-brand-600 font-semibold underline hover:text-brand-700"
+          >
+            Merge PDF tool
+          </AppLink>
+        );
+      }
+      if (part === 'Split PDF tool') {
+        return (
+          <AppLink
+            key={idx}
+            to={formatLocalizedPath('/split-pdf', currentLang)}
+            onNavigate={onNavigate}
+            className="text-brand-600 font-semibold underline hover:text-brand-700"
+          >
+            Split PDF tool
+          </AppLink>
+        );
+      }
+      return part;
+    });
+  };
+
   return (
     <div className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto space-y-6">
@@ -72,19 +103,28 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ post, currentLang, o
                     {p}
                   </p>
                 ))}
-                {section.bullets && (
-                  <ul className="space-y-2 pt-1">
-                    {section.bullets.map((bullet, bIdx) => (
-                      <li
-                        key={bIdx}
-                        className="flex items-start gap-2.5 text-sm sm:text-base text-slate-600"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-1" />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                {section.bullets &&
+                  (section.ordered ? (
+                    <ol className="space-y-2 pt-1 list-decimal pl-5 text-sm sm:text-base text-slate-600">
+                      {section.bullets.map((bullet, bIdx) => (
+                        <li key={bIdx} className="leading-relaxed">
+                          {renderWithToolLinks(bullet)}
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <ul className="space-y-2 pt-1">
+                      {section.bullets.map((bullet, bIdx) => (
+                        <li
+                          key={bIdx}
+                          className="flex items-start gap-2.5 text-sm sm:text-base text-slate-600"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-1" />
+                          <span>{renderWithToolLinks(bullet)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ))}
               </section>
             ))}
           </div>

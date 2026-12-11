@@ -51,6 +51,8 @@ export const FR: TranslationSet = {
   guideHeading: 'Tout pour Organiser vos Documents PDF',
   guideSubheading:
     'SimplePDF se concentre sur les deux tâches PDF essentielles—fusionner et diviser—sans menus superflus ni risques de confidentialité.',
+  guideIntroExtra:
+    'SimplePDF est un logiciel PDF simple pour vos tâches documentaires quotidiennes. Que vous ayez besoin de diviser et fusionner un PDF de base pour une candidature, un devoir scolaire ou un rapport de bureau, vous pouvez diviser et fusionner des fichiers PDF en ligne en quelques secondes — directement dans votre navigateur, sans envoi serveur.',
   howMergeHelps: 'Comment Fusionner PDF vous Aide',
   howSplitHelps: 'Comment Diviser PDF vous Aide',
   faqHeading: 'Questions Fréquentes',
@@ -74,6 +76,16 @@ export const FR: TranslationSet = {
       question: 'SimplePDF fonctionne-t-il sur mobile, Mac et Windows ?',
       answer:
         'Oui. SimplePDF fonctionne sur tout navigateur moderne (Chrome, Safari, Edge, Firefox) sous Windows, macOS, Linux, Android et iOS sans installation.',
+    },
+    {
+      question: 'Qu’est-ce qu’un outil simple pour diviser et fusionner des PDF ?',
+      answer:
+        'Un outil de base pour diviser et fusionner des PDF permet d’accomplir les deux tâches les plus courantes : combiner plusieurs fichiers PDF en un seul document ou extraire des pages précises d’un PDF. SimplePDF couvre ces deux essentiels dans votre navigateur — sans installation, sans inscription, et vos fichiers ne quittent jamais votre appareil.',
+    },
+    {
+      question: 'Puis-je diviser et fusionner des fichiers PDF en ligne gratuitement ?',
+      answer:
+        'Oui. Avec SimplePDF, vous pouvez diviser et fusionner des fichiers PDF en ligne tout à fait gratuitement, sans filigrane et sans envoi sur serveur. Tout s’exécute localement dans votre navigateur sur Windows, Mac, Android et iOS.',
     },
   ],
   backToHome: "Retour à l'accueil",

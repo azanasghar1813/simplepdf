@@ -131,6 +131,9 @@ export const HomePage: React.FC<HomePageProps> = ({ currentLang, onSelectTool })
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               {t.guideSubheading}
             </p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              {t.guideIntroExtra}
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
