@@ -16,6 +16,9 @@ export const ES: TranslationSet = {
   ],
   navMergePdf: 'Unir PDF',
   navSplitPdf: 'Dividir PDF',
+  navCompressPdf: 'Comprimir PDF',
+  navJpgToPdf: 'JPG a PDF',
+  navPdfToJpg: 'PDF a JPG',
   navGuides: 'Guías',
   navAbout: 'Nosotros',
   navContact: 'Contacto',
@@ -93,9 +96,11 @@ export const ES: TranslationSet = {
   switchTo: 'Cambiar a',
   selectPdfFiles: 'Seleccionar Archivos PDF',
   selectSinglePdf: 'Seleccionar Archivo PDF',
+  selectImages: 'Seleccionar Imágenes JPG / PNG',
   dragDropFiles: 'o arrastra y suelta tus archivos aquí',
   dragDropFile: 'o arrastra y suelta tu archivo aquí',
   supportedFormat: 'Formato compatible: .pdf • Tamaño máx.: 100MB por archivo • 100% Privado',
+  supportedImageFormat: 'Formatos compatibles: .jpg, .jpeg, .png • Máx.: 50MB por archivo • 100% Privado',
   selectedFile: 'Archivo Seleccionado',
   selectedFiles: 'Archivos Seleccionados',
   totalLabel: 'Total',
@@ -107,6 +112,30 @@ export const ES: TranslationSet = {
   totalPagesLabel: 'Total de páginas',
   splitAllHint: 'Cada página se guardará como un archivo PDF individual dentro de un ZIP descargable.',
   addMoreHint: 'Añade al menos un archivo PDF más para unir.',
+  compressModeLabel: 'Nivel de Compresión',
+  compressLight: 'Ligero',
+  compressLightDesc: 'Alta calidad (0.90), hasta 2400 px',
+  compressBalanced: 'Equilibrado',
+  compressBalancedDesc: 'Mejor equilibrio calidad-tamaño (0.80), hasta 1600 px',
+  compressStrong: 'Fuerte',
+  compressStrongDesc: 'Compresión máxima (0.65), hasta 1200 px',
+  compressGrayscaleLabel: 'Escala de grises (para documentos escaneados)',
+  smallerLabel: 'más pequeño',
+  pageSizeLabel: 'Tamaño de Página',
+  pageSizeFit: 'Ajustar a la Imagen',
+  orientationLabel: 'Orientación',
+  orientationAuto: 'Automática',
+  orientationPortrait: 'Vertical',
+  orientationLandscape: 'Horizontal',
+  jpgQualityLabel: 'Calidad JPG',
+  jpgQualityStandard: 'Estándar',
+  jpgQualityHigh: 'Alta',
+  originalSizeLabel: 'Tamaño Original',
+  compressedSizeLabel: 'Tamaño Comprimido',
+  savedLabel: 'Ahorrado',
+  alreadyOptimizedMsg: 'Este archivo ya está optimizado.',
+  downloadAllZip: 'Descargar Todas las Páginas (ZIP)',
+  downloadPageLabel: 'Descargar Página',
   processedLocally: 'Procesado localmente en tu navegador — sin subidas al servidor',
   processingTitle: 'Procesando tu Documento...',
   readyTitle: '¡Tu Archivo Está Listo!',
@@ -222,6 +251,156 @@ export const ES: TranslationSet = {
         question: '¿Se suben mis archivos a un servidor al dividir?',
         answer:
           'Nunca. Toda la extracción de páginas y compresión ZIP ocurre localmente en tu navegador.',
+      },
+    ],
+  },
+  compressTool: {
+    name: 'Comprimir PDF Gratis Online',
+    description: 'Reduce el tamaño de archivos PDF en tu navegador sin perder legibilidad.',
+    longDescription:
+      'Comprimir un PDF reduce su peso para enviarlo por correo, subirlo o guardarlo más fácil. Todo ocurre localmente en tu navegador sin subir archivos.',
+    seoTitle: 'Comprimir PDF Gratis Online — Reducir Tamaño | SimplePDF',
+    seoDescription:
+      'Comprime archivos PDF gratis en línea y reduce el tamaño del PDF sin subir nada. SimplePDF encoge tu PDF en tu navegador: privado, rápido y sin registro.',
+    seoKeywords: ['comprimir pdf', 'reducir tamaño pdf', 'comprimir pdf gratis', 'bajar peso pdf'],
+    whatItDoes:
+      'Comprimir un PDF reduce el tamaño del archivo para facilitar su envío por correo, carga y almacenamiento. SimplePDF comprime tu PDF directamente en tu navegador, sin subidas, sin registro y sin marcas de agua.',
+    howToSteps: [
+      'Selecciona o suelta tu archivo PDF.',
+      'SimplePDF lo comprime al instante en tu navegador y muestra el espacio ahorrado.',
+      'Descarga el PDF más ligero.',
+    ],
+    features: [
+      '100% privado — los archivos nunca salen de tu dispositivo',
+      'Gratis, sin registro y sin marcas de agua',
+      'Compara el tamaño original y comprimido antes de descargar',
+      'Funciona en Windows, Mac, Android e iOS',
+    ],
+    useCases: [
+      'Adjuntos de correo demasiado pesados para enviar',
+      'Solicitudes de empleo con límites de tamaño de carga',
+      'Ahorrar espacio de almacenamiento en tu teléfono o computadora',
+    ],
+    faqs: [
+      {
+        question: '¿Cómo comprimir un PDF en línea gratis?',
+        answer:
+          'Selecciona tu PDF arriba y SimplePDF lo comprimirá en tu navegador mostrando el nuevo tamaño. Descarga el archivo más pequeño gratis, sin registro ni marcas de agua.',
+      },
+      {
+        question: '¿Es seguro comprimir archivos PDF en línea?',
+        answer:
+          'Con SimplePDF, sí. Tu archivo nunca se sube a un servidor; toda la compresión ocurre localmente en tu dispositivo.',
+      },
+      {
+        question: '¿Comprimir reducirá la calidad de mi PDF?',
+        answer:
+          'SimplePDF busca reducir el peso manteniendo el texto nítido y legible. En archivos con muchas imágenes puede reducirse algo su calidad para bajar el tamaño.',
+      },
+      {
+        question: '¿Por qué mi PDF no se redujo de tamaño?',
+        answer:
+          'Algunos PDFs ya están optimizados. Si tu archivo ya está comprimido, SimplePDF te lo dirá con honestidad en lugar de fingir que lo redujo.',
+      },
+    ],
+  },
+  jpgToPdfTool: {
+    name: 'JPG a PDF Gratis Online',
+    description: 'Convierte fotos JPG y PNG o imágenes escaneadas en un PDF limpio.',
+    longDescription:
+      'Convierte JPG a PDF gratis en línea. Combina fotos e imágenes escaneadas en un solo PDF directamente en tu navegador sin subir archivos.',
+    seoTitle: 'JPG a PDF Gratis Online — Convertir Imágenes | SimplePDF',
+    seoDescription:
+      'Convierte JPG a PDF gratis en línea. Combina fotos e imágenes escaneadas en un PDF en tu navegador — sin subidas, sin registro y sin marcas de agua.',
+    seoKeywords: ['jpg a pdf', 'convertir jpg a pdf', 'imagen a pdf', 'fotos a pdf gratis'],
+    whatItDoes:
+      'JPG a PDF convierte tus fotos e imágenes escaneadas en un solo documento PDF. Añade una o varias imágenes, ordénalas y descarga un PDF limpio: todo ocurre en tu navegador.',
+    howToSteps: [
+      'Selecciona o suelta tus imágenes JPG.',
+      'Ordena las imágenes en la secuencia que desees.',
+      'Descarga tu PDF combinado.',
+    ],
+    features: [
+      'Combina múltiples imágenes en un solo PDF',
+      '100% privado — las imágenes nunca salen de tu dispositivo',
+      'Gratis, sin registro y sin marcas de agua',
+      'Funciona en Windows, Mac, Android e iOS',
+    ],
+    useCases: [
+      'Enviar documentos escaneados y copias de identificación en un PDF',
+      'Convertir fotos de tareas en un único PDF para entregar',
+      'Compartir recibos y notas en un archivo ordenado',
+    ],
+    faqs: [
+      {
+        question: '¿Cómo convierto JPG a PDF en línea gratis?',
+        answer:
+          'Selecciona tus imágenes JPG arriba, ordénalas y descarga el PDF combinado. Es gratis, sin registro y sin marcas de agua.',
+      },
+      {
+        question: '¿Puedo combinar varios JPG en un solo PDF?',
+        answer:
+          'Sí. Añade tantas imágenes como necesites, ordénalas y SimplePDF creará un único PDF con una imagen por página.',
+      },
+      {
+        question: '¿Se suben mis imágenes a un servidor?',
+        answer:
+          'Nunca. SimplePDF convierte JPG a PDF localmente en tu navegador, manteniendo tus fotos en tu dispositivo.',
+      },
+      {
+        question: '¿Funciona en mi teléfono?',
+        answer:
+          'Sí. SimplePDF funciona en cualquier navegador moderno en Android e iOS, además de Windows y Mac.',
+      },
+    ],
+  },
+  pdfToJpgTool: {
+    name: 'PDF a JPG Gratis Online',
+    description: 'Convierte cada página PDF en imagen JPG y descarga suelta o en ZIP.',
+    longDescription:
+      'Convierte PDF a JPG gratis en línea. Transforma cada página de tu PDF en una imagen JPG nítida en tu navegador sin subir archivos.',
+    seoTitle: 'PDF a JPG Gratis Online — Convertir Páginas | SimplePDF',
+    seoDescription:
+      'Convierte PDF a JPG gratis en línea. Transforma cada página PDF en una imagen JPG de alta calidad en tu navegador — sin subidas, sin registro, sin marcas.',
+    seoKeywords: ['pdf a jpg', 'convertir pdf a jpg', 'pdf a imagen', 'guardar pdf como jpg'],
+    whatItDoes:
+      'PDF a JPG convierte cada página de tu PDF en una imagen JPG. Descarga páginas una por una o todas juntas en un ZIP. Todo se ejecuta en tu navegador sin subir nada.',
+    howToSteps: [
+      'Selecciona o suelta tu archivo PDF.',
+      'SimplePDF convierte cada página en una imagen JPG.',
+      'Descarga páginas sueltas o todas juntas en un ZIP.',
+    ],
+    features: [
+      'Cada página convertida en imagen JPG',
+      'Descarga páginas individualmente o en un archivo ZIP',
+      '100% privado — los archivos nunca salen de tu dispositivo',
+      'Gratis, sin registro y sin marcas de agua',
+    ],
+    useCases: [
+      'Compartir una página PDF como imagen en WhatsApp o redes sociales',
+      'Usar una página de documento en una presentación o tarea',
+      'Guardar certificados o resultados como fotos',
+    ],
+    faqs: [
+      {
+        question: '¿Cómo convierto PDF a JPG en línea gratis?',
+        answer:
+          'Selecciona tu PDF arriba y SimplePDF convertirá cada página a JPG en tu navegador. Descarga las páginas que necesites gratis y sin marcas de agua.',
+      },
+      {
+        question: '¿Puedo descargar todas las páginas a la vez?',
+        answer:
+          'Sí. Tras la conversión puedes descargar cada JPG por separado o todas las páginas juntas en un archivo ZIP.',
+      },
+      {
+        question: '¿Se sube mi PDF a algún sitio?',
+        answer:
+          'No. La conversión ocurre localmente en tu dispositivo, por lo que tus documentos nunca salen del navegador.',
+      },
+      {
+        question: '¿Qué calidad tienen las imágenes JPG?',
+        answer:
+          'Las páginas se renderizan a una resolución clara y legible ideal para compartir, presentaciones e impresiones pequeñas.',
       },
     ],
   },

@@ -1,5 +1,11 @@
 import { PDFDocument } from 'pdf-lib';
 import JSZip from 'jszip';
+import type { RenderedPageImage } from '../types';
+import {
+  runPdfCompression,
+  type CompressionLevel,
+  type CompressionProgress,
+} from './pdfCompressCore';
 
 declare global {
   interface Window {
@@ -7,6 +13,7 @@ declare global {
       GlobalWorkerOptions: { workerSrc: string };
       getDocument: (params: { data: ArrayBuffer }) => {
         promise: Promise<{
+          numPages: number;
           getPage: (pageNum: number) => Promise<{
             getViewport: (opts: { scale: number }) => { width: number; height: number };
             render: (opts: {
@@ -23,25 +30,77 @@ declare global {
 }
 
 let pdfJsLoadPromise: Promise<void> | null = null;
+let pdfWorkerBlobUrl: string | null = null;
+
+const PDFJS_SOURCES = [
+  {
+    lib: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+    worker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+  },
+  {
+    lib: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+    worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',
+  },
+];
+
+function loadScriptWithFallback(urls: string[]): Promise<void> {
+  return urls.reduce<Promise<void>>(
+    (chain, url) =>
+      chain.catch(
+        () =>
+          new Promise<void>((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = url;
+            script.async = true;
+            script.onload = () => resolve();
+            script.onerror = () => reject(new Error(`Failed to load ${url}`));
+            document.head.appendChild(script);
+          })
+      ),
+    Promise.reject(new Error('No script URLs'))
+  );
+}
+
+async function resolveSameOriginWorkerUrl(): Promise<string> {
+  if (pdfWorkerBlobUrl) return pdfWorkerBlobUrl;
+
+  for (const src of PDFJS_SOURCES) {
+    try {
+      const res = await fetch(src.worker, { mode: 'cors' });
+      if (res.ok) {
+        const code = await res.text();
+        pdfWorkerBlobUrl = URL.createObjectURL(
+          new Blob([code], { type: 'application/javascript' })
+        );
+        return pdfWorkerBlobUrl;
+      }
+    } catch {
+      // Try next CDN source
+    }
+  }
+
+  return PDFJS_SOURCES[0].worker;
+}
 
 function ensurePdfJsLoaded(): Promise<void> {
-  if (window.pdfjsLib) return Promise.resolve();
+  if (window.pdfjsLib && pdfWorkerBlobUrl) return Promise.resolve();
   if (pdfJsLoadPromise) return pdfJsLoadPromise;
 
-  pdfJsLoadPromise = new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-    script.async = true;
-    script.onload = () => {
-      if (window.pdfjsLib) {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  pdfJsLoadPromise = (async () => {
+    try {
+      if (!window.pdfjsLib) {
+        await loadScriptWithFallback(PDFJS_SOURCES.map((s) => s.lib));
       }
-      resolve();
-    };
-    script.onerror = () => reject(new Error('Failed to load PDF.js'));
-    document.head.appendChild(script);
-  });
+      if (!window.pdfjsLib) {
+        throw new Error('PDF rendering engine could not be initialized.');
+      }
+      const workerUrl = await resolveSameOriginWorkerUrl();
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
+    } catch (err) {
+      pdfJsLoadPromise = null;
+      throw err;
+    }
+  })();
 
   return pdfJsLoadPromise;
 }
@@ -167,6 +226,212 @@ export async function splitPdfAllPagesToZip(file: File): Promise<Blob> {
   }
 
   return await zip.generateAsync({ type: 'blob' });
+}
+
+/**
+ * Compress a PDF file in browser memory via Web Worker (non-blocking UI).
+ * Strips metadata/thumbnails/unused objects and recompresses embedded images
+ * without rasterizing vector text.
+ */
+export async function compressPdfFile(
+  file: File,
+  level: CompressionLevel = 'balanced',
+  options?: {
+    grayscale?: boolean;
+    onProgress?: (progress: CompressionProgress) => void;
+  }
+): Promise<{ bytes: Uint8Array; alreadyOptimized: boolean }> {
+  const arrayBuffer = await file.arrayBuffer();
+  const grayscale = Boolean(options?.grayscale);
+  const onProgress = options?.onProgress;
+
+  if (typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined') {
+    try {
+      return await new Promise<{ bytes: Uint8Array; alreadyOptimized: boolean }>(
+        (resolve, reject) => {
+          const worker = new Worker(new URL('../workers/compressPdf.worker.ts', import.meta.url), {
+            type: 'module',
+          });
+          const workerBuffer = arrayBuffer.slice(0);
+
+          worker.onmessage = (
+            event: MessageEvent<
+              | { type: 'progress'; processed: number; total: number }
+              | { type: 'done'; buffer: ArrayBuffer; alreadyOptimized: boolean }
+              | { type: 'error'; message: string }
+            >
+          ) => {
+            const msg = event.data;
+            if (msg.type === 'progress') {
+              onProgress?.({ processed: msg.processed, total: msg.total });
+            } else if (msg.type === 'done') {
+              worker.terminate();
+              resolve({
+                bytes: new Uint8Array(msg.buffer),
+                alreadyOptimized: msg.alreadyOptimized,
+              });
+            } else if (msg.type === 'error') {
+              worker.terminate();
+              reject(new Error(msg.message));
+            }
+          };
+
+          worker.onerror = () => {
+            worker.terminate();
+            // Fallback to main-thread compression if worker fails to load
+            runPdfCompression({
+              arrayBuffer,
+              fileName: file.name,
+              level,
+              grayscale,
+              onProgress,
+            })
+              .then(resolve)
+              .catch(reject);
+          };
+
+          worker.postMessage(
+            {
+              arrayBuffer: workerBuffer,
+              fileName: file.name,
+              level,
+              grayscale,
+            },
+            [workerBuffer]
+          );
+        }
+      );
+    } catch {
+      // Fallback below
+    }
+  }
+
+  return runPdfCompression({
+    arrayBuffer,
+    fileName: file.name,
+    level,
+    grayscale,
+    onProgress,
+  });
+}
+
+/**
+ * Convert JPG/JPEG/PNG images into a single combined PDF in client memory.
+ */
+export async function imagesToPdf(
+  files: File[],
+  options: {
+    pageSize: 'a4' | 'letter' | 'fit';
+    orientation: 'auto' | 'portrait' | 'landscape';
+  }
+): Promise<Uint8Array> {
+  if (files.length === 0) {
+    throw new Error('Please select at least one JPG or PNG image.');
+  }
+
+  const pdfDoc = await PDFDocument.create();
+
+  for (const file of files) {
+    const arrayBuffer = await file.arrayBuffer();
+    const lower = file.name.toLowerCase();
+    const isPng = file.type === 'image/png' || lower.endsWith('.png');
+    const embeddedImage = isPng
+      ? await pdfDoc.embedPng(arrayBuffer)
+      : await pdfDoc.embedJpg(arrayBuffer);
+
+    const imgW = embeddedImage.width;
+    const imgH = embeddedImage.height;
+
+    if (options.pageSize === 'fit') {
+      const page = pdfDoc.addPage([imgW, imgH]);
+      page.drawImage(embeddedImage, { x: 0, y: 0, width: imgW, height: imgH });
+      continue;
+    }
+
+    const baseW = options.pageSize === 'letter' ? 612 : 595.28;
+    const baseH = options.pageSize === 'letter' ? 792 : 841.89;
+
+    const useLandscape =
+      options.orientation === 'landscape' ||
+      (options.orientation === 'auto' && imgW > imgH);
+
+    const pageW = useLandscape ? baseH : baseW;
+    const pageH = useLandscape ? baseW : baseH;
+    const margin = 24;
+    const maxW = pageW - margin * 2;
+    const maxH = pageH - margin * 2;
+
+    const ratio = Math.min(maxW / imgW, maxH / imgH);
+    const drawW = imgW * ratio;
+    const drawH = imgH * ratio;
+    const x = (pageW - drawW) / 2;
+    const y = (pageH - drawH) / 2;
+
+    const page = pdfDoc.addPage([pageW, pageH]);
+    page.drawImage(embeddedImage, { x, y, width: drawW, height: drawH });
+  }
+
+  return await pdfDoc.save();
+}
+
+/**
+ * Convert every page of a PDF into JPG images (and a ZIP archive) locally in the browser.
+ */
+export async function pdfToJpgImages(
+  file: File,
+  quality: 'standard' | 'high' = 'high'
+): Promise<{ images: RenderedPageImage[]; zipBlob: Blob }> {
+  await ensurePdfJsLoaded();
+  if (!window.pdfjsLib) {
+    throw new Error('PDF rendering engine could not be loaded.');
+  }
+
+  const arrayBuffer = await file.arrayBuffer();
+  const loadingTask = window.pdfjsLib.getDocument({ data: arrayBuffer });
+  const pdfDoc = await loadingTask.promise;
+  const totalPages = pdfDoc.numPages;
+
+  if (totalPages === 0) {
+    throw new Error('This PDF contains no pages.');
+  }
+
+  const scale = quality === 'high' ? 2.0 : 1.35;
+  const jpegQuality = quality === 'high' ? 0.92 : 0.82;
+  const baseName = file.name.replace(/\.pdf$/i, '') || 'page';
+  const images: RenderedPageImage[] = [];
+  const zip = new JSZip();
+
+  for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+    const page = await pdfDoc.getPage(pageNum);
+    const viewport = page.getViewport({ scale });
+
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.floor(viewport.width));
+    canvas.height = Math.max(1, Math.floor(viewport.height));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) continue;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, viewport }).promise;
+
+    const dataUrl = canvas.toDataURL('image/jpeg', jpegQuality);
+    const blob = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(
+        (b) => (b ? resolve(b) : reject(new Error('Failed to encode JPG image.'))),
+        'image/jpeg',
+        jpegQuality
+      );
+    });
+
+    const pageLabel = String(pageNum).padStart(String(totalPages).length, '0');
+    const fileName = `${baseName}_page_${pageLabel}.jpg`;
+    images.push({ pageNum, dataUrl, blob, fileName });
+    zip.file(fileName, blob);
+  }
+
+  const zipBlob = await zip.generateAsync({ type: 'blob' });
+  return { images, zipBlob };
 }
 
 /**

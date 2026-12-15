@@ -56,6 +56,33 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onNavigate }) => {
               </li>
               <li>
                 <AppLink
+                  to={formatLocalizedPath('/compress-pdf', currentLang)}
+                  onNavigate={onNavigate}
+                  className="hover:text-brand-600 font-medium transition-colors"
+                >
+                  {t.navCompressPdf}
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
+                  to={formatLocalizedPath('/jpg-to-pdf', currentLang)}
+                  onNavigate={onNavigate}
+                  className="hover:text-brand-600 font-medium transition-colors"
+                >
+                  {t.navJpgToPdf}
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
+                  to={formatLocalizedPath('/pdf-to-jpg', currentLang)}
+                  onNavigate={onNavigate}
+                  className="hover:text-brand-600 font-medium transition-colors"
+                >
+                  {t.navPdfToJpg}
+                </AppLink>
+              </li>
+              <li>
+                <AppLink
                   to="/blog/how-to-merge-pdf"
                   onNavigate={onNavigate}
                   className="hover:text-brand-600 font-medium transition-colors"

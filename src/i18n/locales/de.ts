@@ -14,6 +14,9 @@ export const DE: TranslationSet = {
   ],
   navMergePdf: 'PDF zusammenfügen',
   navSplitPdf: 'PDF teilen',
+  navCompressPdf: 'PDF komprimieren',
+  navJpgToPdf: 'JPG in PDF',
+  navPdfToJpg: 'PDF in JPG',
   navGuides: 'Anleitungen',
   navAbout: 'Über uns',
   navContact: 'Kontakt',
@@ -91,9 +94,11 @@ export const DE: TranslationSet = {
   switchTo: 'Wechseln zu',
   selectPdfFiles: 'PDF-Dateien auswählen',
   selectSinglePdf: 'PDF-Datei auswählen',
+  selectImages: 'JPG / PNG Bilder auswählen',
   dragDropFiles: 'oder Dateien hierher ziehen und ablegen',
   dragDropFile: 'oder Datei hierher ziehen und ablegen',
   supportedFormat: 'Unterstütztes Format: .pdf • Max. Größe: 100MB pro Datei • 100% Privat',
+  supportedImageFormat: 'Unterstützte Formate: .jpg, .jpeg, .png • Max. 50MB pro Datei • 100% Privat',
   selectedFile: 'Ausgewählte Datei',
   selectedFiles: 'Ausgewählte Dateien',
   totalLabel: 'Gesamt',
@@ -105,6 +110,30 @@ export const DE: TranslationSet = {
   totalPagesLabel: 'Seitenanzahl',
   splitAllHint: 'Jede Seite wird als eigene PDF-Datei in einem herunterladbaren ZIP-Archiv gespeichert.',
   addMoreHint: 'Fügen Sie mindestens eine weitere PDF-Datei zum Zusammenfügen hinzu.',
+  compressModeLabel: 'Komprimierungsstufe',
+  compressLight: 'Leicht',
+  compressLightDesc: 'Hohe Qualität (0.90), bis 2400 px',
+  compressBalanced: 'Ausgewogen',
+  compressBalancedDesc: 'Bestes Verhältnis Qualität zu Größe (0.80), bis 1600 px',
+  compressStrong: 'Stark',
+  compressStrongDesc: 'Maximale Komprimierung (0.65), bis 1200 px',
+  compressGrayscaleLabel: 'Graustufen (für gescannte Dokumente)',
+  smallerLabel: 'kleiner',
+  pageSizeLabel: 'Seitengröße',
+  pageSizeFit: 'An Bild anpassen',
+  orientationLabel: 'Ausrichtung',
+  orientationAuto: 'Automatisch',
+  orientationPortrait: 'Hochformat',
+  orientationLandscape: 'Querformat',
+  jpgQualityLabel: 'JPG-Qualität',
+  jpgQualityStandard: 'Standard',
+  jpgQualityHigh: 'Hoch',
+  originalSizeLabel: 'Originalgröße',
+  compressedSizeLabel: 'Komprimiert',
+  savedLabel: 'Gespart',
+  alreadyOptimizedMsg: 'Diese Datei ist bereits optimiert.',
+  downloadAllZip: 'Alle Seiten herunterladen (ZIP)',
+  downloadPageLabel: 'Seite herunterladen',
   processedLocally: 'Lokal im Browser verarbeitet — kein Server-Upload',
   processingTitle: 'Dokument wird verarbeitet...',
   readyTitle: 'Ihre Datei ist fertig!',
@@ -220,6 +249,156 @@ export const DE: TranslationSet = {
         question: 'Werden meine PDF-Dateien beim Teilen hochgeladen?',
         answer:
           'Niemals. Seitenextraktion und ZIP-Erstellung erfolgen vollständig lokal im Speicher Ihres Browsers.',
+      },
+    ],
+  },
+  compressTool: {
+    name: 'PDF Komprimieren Kostenlos',
+    description: 'Verkleinern Sie PDF-Dateien direkt im Browser bei guter Lesbarkeit.',
+    longDescription:
+      'Beim Komprimieren wird Ihre PDF-Datei kleiner und leichter per E-Mail versendbar. Alles läuft lokal im Browser ohne Server-Upload.',
+    seoTitle: 'PDF Komprimieren Kostenlos — Größe Reduzieren | SimplePDF',
+    seoDescription:
+      'PDF-Dateien kostenlos online komprimieren und Größe reduzieren ohne Upload. SimplePDF verkleinert Ihr PDF direkt im Browser — privat und ohne Anmeldung.',
+    seoKeywords: ['pdf komprimieren', 'pdf verkleinern', 'pdf größe reduzieren kostenlos'],
+    whatItDoes:
+      'Das Komprimieren einer PDF-Datei verringert die Dateigröße für einfachen Versand und Speicherung. SimplePDF komprimiert Ihr PDF direkt im Browser — ohne Upload, ohne Anmeldung und ohne Wasserzeichen.',
+    howToSteps: [
+      'PDF-Datei auswählen oder hineinziehen.',
+      'SimplePDF komprimiert sie sofort im Browser und zeigt die Ersparnis.',
+      'Kleinere PDF-Datei herunterladen.',
+    ],
+    features: [
+      '100% privat — Dateien verlassen niemals Ihr Gerät',
+      'Kostenlos, ohne Anmeldung und ohne Wasserzeichen',
+      'Original- und komprimierte Größe vor dem Download sehen',
+      'Funktioniert auf Windows, Mac, Android und iOS',
+    ],
+    useCases: [
+      'E-Mail-Anhänge, die zu groß für den Versand sind',
+      'Online-Bewerbungen mit Upload-Größenlimit',
+      'Speicherplatz auf Smartphone oder Computer sparen',
+    ],
+    faqs: [
+      {
+        question: 'Wie komprimiere ich ein PDF kostenlos online?',
+        answer:
+          'Wählen Sie oben Ihr PDF aus; SimplePDF komprimiert es im Browser und zeigt die neue Größe. Laden Sie die kleinere Datei kostenlos herunter.',
+      },
+      {
+        question: 'Ist es sicher, PDFs online zu komprimieren?',
+        answer:
+          'Bei SimplePDF ja. Ihre Datei wird niemals auf einen Server hochgeladen; alles läuft lokal auf Ihrem Gerät.',
+      },
+      {
+        question: 'Verringert das Komprimieren die PDF-Qualität?',
+        answer:
+          'SimplePDF hält Text scharf und lesbar. Bei bildlastigen Dateien kann die Bildqualität leicht sinken, um Platz zu sparen.',
+      },
+      {
+        question: 'Warum wurde mein PDF nicht kleiner?',
+        answer:
+          'Manche PDFs sind bereits optimiert. Ist Ihre Datei schon komprimiert, teilt SimplePDF Ihnen das ehrlich mit.',
+      },
+    ],
+  },
+  jpgToPdfTool: {
+    name: 'JPG in PDF Kostenlos Online',
+    description: 'Wandeln Sie JPG- und PNG-Bilder oder Scans in ein sauberes PDF um.',
+    longDescription:
+      'JPG kostenlos online in PDF umwandeln. Kombinieren Sie Fotos und Scans direkt im Browser zu einem PDF — ohne Upload.',
+    seoTitle: 'JPG in PDF Kostenlos Online — Bilder Umwandeln | SimplePDF',
+    seoDescription:
+      'JPG kostenlos online in PDF umwandeln. Fotos und gescannte Bilder direkt im Browser zu einem PDF verbinden — ohne Upload, ohne Anmeldung, ohne Wasserzeichen.',
+    seoKeywords: ['jpg in pdf', 'bilder in pdf umwandeln', 'fotos zu pdf kostenlos'],
+    whatItDoes:
+      'JPG in PDF verwandelt Ihre Fotos und gescannten Bilder in ein einziges PDF-Dokument. Fügen Sie ein oder mehrere Bilder hinzu, ordnen Sie sie an und laden Sie ein sauberes PDF herunter.',
+    howToSteps: [
+      'JPG-Bilder auswählen oder hineinziehen.',
+      'Bilder in die gewünschte Reihenfolge bringen.',
+      'Kombiniertes PDF herunterladen.',
+    ],
+    features: [
+      'Mehrere Bilder zu einem PDF verbinden',
+      '100% privat — Bilder verlassen niemals Ihr Gerät',
+      'Kostenlos, ohne Anmeldung und ohne Wasserzeichen',
+      'Funktioniert auf Windows, Mac, Android und iOS',
+    ],
+    useCases: [
+      'Gescannte Dokumente und Ausweiskopien als ein PDF senden',
+      'Hausaufgaben-Fotos zu einer Abgabe-PDF bündeln',
+      'Belege und Notizen ordentlich in einer Datei teilen',
+    ],
+    faqs: [
+      {
+        question: 'Wie wandle ich JPG kostenlos online in PDF um?',
+        answer:
+          'Wählen Sie oben Ihre JPG-Bilder aus, ordnen Sie sie und laden Sie das fertige PDF kostenlos und ohne Wasserzeichen herunter.',
+      },
+      {
+        question: 'Kann ich mehrere JPGs in ein PDF zusammenfügen?',
+        answer:
+          'Ja. Fügen Sie beliebig viele Bilder hinzu, ordnen Sie sie an und SimplePDF erstellt ein PDF mit einem Bild pro Seite.',
+      },
+      {
+        question: 'Werden meine Bilder auf einen Server geladen?',
+        answer:
+          'Niemals. SimplePDF konvertiert JPG in PDF lokal in Ihrem Browser.',
+      },
+      {
+        question: 'Funktioniert das auch auf dem Smartphone?',
+        answer:
+          'Ja. SimplePDF läuft in jedem modernen Browser auf Android, iOS, Windows und Mac.',
+      },
+    ],
+  },
+  pdfToJpgTool: {
+    name: 'PDF in JPG Kostenlos Online',
+    description: 'Wandeln Sie jede PDF-Seite in ein JPG um — einzeln oder als ZIP.',
+    longDescription:
+      'PDF kostenlos online in JPG umwandeln. Rendern Sie jede PDF-Seite lokal im Browser in ein klares JPG-Bild ohne Upload.',
+    seoTitle: 'PDF in JPG Kostenlos Online — Seiten Exportieren | SimplePDF',
+    seoDescription:
+      'PDF kostenlos online in JPG umwandeln. Jede PDF-Seite direkt im Browser als hochwertiges JPG-Bild speichern — ohne Upload, ohne Anmeldung, ohne Wasserzeichen.',
+    seoKeywords: ['pdf in jpg', 'pdf zu bild', 'pdf seiten als jpg speichern kostenlos'],
+    whatItDoes:
+      'PDF in JPG wandelt jede Seite Ihres PDFs in ein JPG-Bild um. Laden Sie Seiten einzeln oder alle zusammen als ZIP herunter — komplett lokal im Browser.',
+    howToSteps: [
+      'PDF-Datei auswählen oder hineinziehen.',
+      'SimplePDF wandelt jede Seite in ein JPG-Bild um.',
+      'Einzelne Seiten oder alle Seiten als ZIP herunterladen.',
+    ],
+    features: [
+      'Jede Seite als JPG-Bild konvertiert',
+      'Seiten einzeln oder komplett als ZIP herunterladen',
+      '100% privat — Dateien verlassen niemals Ihr Gerät',
+      'Kostenlos, ohne Anmeldung und ohne Wasserzeichen',
+    ],
+    useCases: [
+      'Eine PDF-Seite als Bild auf WhatsApp oder Social Media teilen',
+      'Eine Dokumentseite in einer Präsentation verwenden',
+      'Zertifikate oder Ergebnisse als Foto speichern',
+    ],
+    faqs: [
+      {
+        question: 'Wie wandle ich PDF kostenlos online in JPG um?',
+        answer:
+          'Wählen Sie oben Ihr PDF aus; SimplePDF wandelt jede Seite im Browser in ein JPG um — kostenlos und ohne Wasserzeichen.',
+      },
+      {
+        question: 'Kann ich alle Seiten auf einmal herunterladen?',
+        answer:
+          'Ja. Nach der Umwandlung können Sie jedes JPG einzeln oder alle zusammen als ZIP herunterladen.',
+      },
+      {
+        question: 'Wird mein PDF irgendwo hochgeladen?',
+        answer:
+          'Nein. Die Umwandlung findet lokal auf Ihrem Gerät statt.',
+      },
+      {
+        question: 'Welche Qualität haben die JPG-Bilder?',
+        answer:
+          'Die Seiten werden in klarer, gut lesbarer Auflösung für Versand, Präsentationen und kleine Ausdrucke gerendert.',
       },
     ],
   },

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Files, Scissors, Menu, X } from 'lucide-react';
+import { Files, Scissors, Minimize2, Image, FileImage, Menu, X } from 'lucide-react';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { AppLink } from '../common/AppLink';
 import { getTranslations } from '../../i18n/translations';
@@ -18,6 +18,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   const navItems = [
     { label: t.navMergePdf, path: '/merge-pdf', icon: Files },
     { label: t.navSplitPdf, path: '/split-pdf', icon: Scissors },
+    { label: t.navCompressPdf, path: '/compress-pdf', icon: Minimize2 },
+    { label: t.navJpgToPdf, path: '/jpg-to-pdf', icon: Image },
+    { label: t.navPdfToJpg, path: '/pdf-to-jpg', icon: FileImage },
   ];
 
   const closeMobile = () => setMobileOpen(false);
@@ -38,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
         </AppLink>
 
         {/* Desktop Nav */}
-        <nav className="hidden sm:flex items-center gap-2" aria-label="Main navigation">
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
           {navItems.map((item) => {
             const IconComp = item.icon;
             const isActive = cleanPath === item.path;
@@ -47,13 +50,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 key={item.path}
                 to={formatLocalizedPath(item.path, lang)}
                 onNavigate={onNavigate}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold transition-all ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                   isActive
                     ? 'bg-brand-600 text-white shadow-sm shadow-brand-500/20'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                 }`}
               >
-                <IconComp className="w-4 h-4" />
+                <IconComp className="w-3.5 h-3.5 shrink-0" />
                 <span>{item.label}</span>
               </AppLink>
             );
@@ -62,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           <AppLink
             to="/blog"
             onNavigate={onNavigate}
-            className={`px-3 py-2 rounded-xl text-sm font-semibold transition-colors ${
+            className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
               cleanPath.startsWith('/blog')
                 ? 'text-brand-600 bg-brand-50'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -74,7 +77,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           <AppLink
             to="/about"
             onNavigate={onNavigate}
-            className={`px-3 py-2 rounded-xl text-sm font-semibold transition-colors ${
+            className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
               cleanPath === '/about'
                 ? 'text-brand-600 bg-brand-50'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -86,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           <AppLink
             to="/contact"
             onNavigate={onNavigate}
-            className={`px-3 py-2 rounded-xl text-sm font-semibold transition-colors ${
+            className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
               cleanPath === '/contact'
                 ? 'text-brand-600 bg-brand-50'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -104,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
-            className="sm:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100"
+            className="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -113,7 +116,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
       {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="sm:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1.5">
+        <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1.5">
           {navItems.map((item) => {
             const IconComp = item.icon;
             const isActive = cleanPath === item.path;

@@ -38,6 +38,21 @@ export const HomePage: React.FC<HomePageProps> = ({ currentLang, onSelectTool })
       name: t.splitTool.name,
       description: t.splitTool.description,
     },
+    {
+      ...TOOLS[2],
+      name: t.compressTool.name,
+      description: t.compressTool.description,
+    },
+    {
+      ...TOOLS[3],
+      name: t.jpgToPdfTool.name,
+      description: t.jpgToPdfTool.description,
+    },
+    {
+      ...TOOLS[4],
+      name: t.pdfToJpgTool.name,
+      description: t.pdfToJpgTool.description,
+    },
   ];
 
   const mergePath = formatLocalizedPath('/merge-pdf', currentLang);
@@ -63,8 +78,8 @@ export const HomePage: React.FC<HomePageProps> = ({ currentLang, onSelectTool })
           </p>
         </section>
 
-        {/* Two Tool Cards */}
-        <section aria-label="PDF Tools" className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Tool Cards */}
+        <section aria-label="PDF Tools" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {localizedCards.map((tool) => (
             <AppLink
               key={tool.id}

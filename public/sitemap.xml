@@ -4,6 +4,9 @@
   <url><loc>https://simplepdf.me/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://simplepdf.me/merge-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
   <url><loc>https://simplepdf.me/split-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://simplepdf.me/compress-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://simplepdf.me/jpg-to-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://simplepdf.me/pdf-to-jpg</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
 
   <!-- Guides & FAQ Pages -->
   <url><loc>https://simplepdf.me/blog</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -24,28 +27,49 @@
   <url><loc>https://simplepdf.me/es</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://simplepdf.me/es/merge-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://simplepdf.me/es/split-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/es/compress-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/es/jpg-to-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/es/pdf-to-jpg</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
 
   <url><loc>https://simplepdf.me/pt</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://simplepdf.me/pt/merge-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://simplepdf.me/pt/split-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/pt/compress-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/pt/jpg-to-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/pt/pdf-to-jpg</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
 
   <url><loc>https://simplepdf.me/de</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://simplepdf.me/de/merge-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://simplepdf.me/de/split-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/de/compress-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/de/jpg-to-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/de/pdf-to-jpg</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
 
   <url><loc>https://simplepdf.me/fr</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://simplepdf.me/fr/merge-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://simplepdf.me/fr/split-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/fr/compress-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/fr/jpg-to-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/fr/pdf-to-jpg</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
 
   <url><loc>https://simplepdf.me/ar</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://simplepdf.me/ar/merge-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://simplepdf.me/ar/split-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/ar/compress-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/ar/jpg-to-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/ar/pdf-to-jpg</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
 
   <url><loc>https://simplepdf.me/hi</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://simplepdf.me/hi/merge-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://simplepdf.me/hi/split-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/hi/compress-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/hi/jpg-to-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/hi/pdf-to-jpg</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
 
   <url><loc>https://simplepdf.me/ur</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://simplepdf.me/ur/merge-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://simplepdf.me/ur/split-pdf</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/ur/compress-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/ur/jpg-to-pdf</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://simplepdf.me/ur/pdf-to-jpg</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
 </urlset>

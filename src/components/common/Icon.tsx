@@ -1,9 +1,21 @@
 import React from 'react';
-import { Files, Scissors, File, type LucideIcon, type LucideProps } from 'lucide-react';
+import {
+  Files,
+  Scissors,
+  Minimize2,
+  Image,
+  FileImage,
+  File,
+  type LucideIcon,
+  type LucideProps,
+} from 'lucide-react';
 
 const ICON_MAP: Record<string, LucideIcon> = {
   Files,
   Scissors,
+  Minimize2,
+  Image,
+  FileImage,
   File,
 };
 

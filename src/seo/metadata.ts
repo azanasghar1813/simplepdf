@@ -108,8 +108,26 @@ export function resolveSEO(
   let keywords: string[];
   let path: string;
 
-  if (tool) {
-    const localizedTool = tool.id === 'merge-pdf' ? t.mergeTool : t.splitTool;
+  const getLocalizedTool = (toolId: string) => {
+    switch (toolId) {
+      case 'merge-pdf':
+        return t.mergeTool;
+      case 'split-pdf':
+        return t.splitTool;
+      case 'compress-pdf':
+        return t.compressTool;
+      case 'jpg-to-pdf':
+        return t.jpgToPdfTool;
+      case 'pdf-to-jpg':
+        return t.pdfToJpgTool;
+      default:
+        return t.mergeTool;
+    }
+  };
+
+  const localizedTool = tool ? getLocalizedTool(tool.id) : null;
+
+  if (tool && localizedTool) {
     title = localizedTool.seoTitle;
     description = localizedTool.seoDescription;
     keywords = localizedTool.seoKeywords;
@@ -139,10 +157,13 @@ export function resolveSEO(
 
   const canonicalUrl = `${SITE_CONFIG.domain}${path === '/' ? '/' : path}`;
   const isMultilingualRoute =
-    cleanPath === '/' || cleanPath === '/merge-pdf' || cleanPath === '/split-pdf';
+    cleanPath === '/' ||
+    cleanPath === '/merge-pdf' ||
+    cleanPath === '/split-pdf' ||
+    cleanPath === '/compress-pdf' ||
+    cleanPath === '/jpg-to-pdf' ||
+    cleanPath === '/pdf-to-jpg';
   const hreflangs = !isNotFound && isMultilingualRoute ? getHreflangLinks(cleanPath) : [];
-
-  const localizedTool = tool ? (tool.id === 'merge-pdf' ? t.mergeTool : t.splitTool) : null;
 
   const schemas: Record<string, unknown>[] = [
     {

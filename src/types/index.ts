@@ -1,4 +1,9 @@
-export type ToolId = 'merge-pdf' | 'split-pdf';
+export type ToolId =
+  | 'merge-pdf'
+  | 'split-pdf'
+  | 'compress-pdf'
+  | 'jpg-to-pdf'
+  | 'pdf-to-jpg';
 
 export interface ToolFaq {
   question: string;
@@ -12,7 +17,7 @@ export interface ToolMeta {
   description: string;
   longDescription: string;
   path: string;
-  icon: 'Files' | 'Scissors';
+  icon: 'Files' | 'Scissors' | 'Minimize2' | 'Image' | 'FileImage';
   acceptedFileTypes: string[];
   maxFilesFree: number;
   maxFileSizeFreeMB: number;
@@ -35,9 +40,19 @@ export interface UploadedFileItem {
   pageCount?: number;
 }
 
+export interface RenderedPageImage {
+  pageNum: number;
+  dataUrl: string;
+  blob: Blob;
+  fileName: string;
+}
+
 export interface ProcessingResult {
   downloadUrl: string;
   fileName: string;
   fileSize: number;
   originalTotalSize: number;
+  savedPercentage?: number;
+  alreadyOptimized?: boolean;
+  pageImages?: RenderedPageImage[];
 }

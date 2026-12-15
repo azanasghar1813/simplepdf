@@ -33,7 +33,27 @@ interface ToolWorkspaceProps {
 export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang, onNavigate }) => {
   const t = getTranslations(currentLang);
   const rtl = isRTL(currentLang);
-  const localizedTool = tool.id === 'merge-pdf' ? t.mergeTool : t.splitTool;
+
+  const getLocalizedTool = (id: string) => {
+    switch (id) {
+      case 'merge-pdf':
+        return t.mergeTool;
+      case 'split-pdf':
+        return t.splitTool;
+      case 'compress-pdf':
+        return t.compressTool;
+      case 'jpg-to-pdf':
+        return t.jpgToPdfTool;
+      case 'pdf-to-jpg':
+        return t.pdfToJpgTool;
+      default:
+        return t.mergeTool;
+    }
+  };
+
+  const localizedTool = getLocalizedTool(tool.id);
+  const isMultiFileTool = tool.id === 'merge-pdf' || tool.id === 'jpg-to-pdf';
+  const isImageInputTool = tool.id === 'jpg-to-pdf';
 
   const [files, setFiles] = useState<UploadedFileItem[]>([]);
   const [isDragging, setIsDragging] = useState(false);
@@ -44,6 +64,11 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
   const [result, setResult] = useState<ProcessingResult | null>(null);
   const [splitMode, setSplitMode] = useState<'range' | 'all'>('range');
   const [splitRange, setSplitRange] = useState('1');
+  const [compressMode, setCompressMode] = useState<'light' | 'balanced' | 'strong'>('balanced');
+  const [compressGrayscale, setCompressGrayscale] = useState(false);
+  const [pageSize, setPageSize] = useState<'a4' | 'letter' | 'fit'>('a4');
+  const [orientation, setOrientation] = useState<'auto' | 'portrait' | 'landscape'>('auto');
+  const [jpgQuality, setJpgQuality] = useState<'standard' | 'high'>('high');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -65,6 +90,11 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
     setResult(null);
     setSplitMode('range');
     setSplitRange('1');
+    setCompressMode('balanced');
+    setCompressGrayscale(false);
+    setPageSize('a4');
+    setOrientation('auto');
+    setJpgQuality('high');
     setOpenFaqIndex(0);
   }, [tool.id]);
 
@@ -82,12 +112,25 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
 
     for (const f of fileArray) {
       const ext = `.${(f.name.split('.').pop() || '').toLowerCase()}`;
-      const isPdfMimeOk =
-        !f.type || f.type === 'application/pdf' || f.type === 'application/x-pdf';
-      if (ext !== '.pdf' || !isPdfMimeOk) {
-        setErrorMessage(`Unsupported file "${f.name}". Please select PDF files only.`);
-        setStatus('error');
-        return;
+      if (isImageInputTool) {
+        const isImgExt = ext === '.jpg' || ext === '.jpeg' || ext === '.png';
+        const isImgMime =
+          !f.type || f.type === 'image/jpeg' || f.type === 'image/jpg' || f.type === 'image/png';
+        if (!isImgExt || !isImgMime) {
+          setErrorMessage(
+            `Unsupported file "${f.name}". Please select JPG, JPEG, or PNG images only.`
+          );
+          setStatus('error');
+          return;
+        }
+      } else {
+        const isPdfMimeOk =
+          !f.type || f.type === 'application/pdf' || f.type === 'application/x-pdf';
+        if (ext !== '.pdf' || !isPdfMimeOk) {
+          setErrorMessage(`Unsupported file "${f.name}". Please select PDF files only.`);
+          setStatus('error');
+          return;
+        }
       }
 
       const maxBytes = tool.maxFileSizeFreeMB * 1024 * 1024;
@@ -104,36 +147,39 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
         file: f,
         name: f.name,
         size: f.size,
+        previewUrl: isImageInputTool ? URL.createObjectURL(f) : undefined,
       });
     }
 
-    if (tool.id === 'split-pdf') {
+    if (!isMultiFileTool) {
       setFiles(validFiles.slice(0, 1));
     } else {
       setFiles((prev) => [...prev, ...validFiles].slice(0, tool.maxFilesFree));
     }
 
-    validFiles.forEach((item) => {
-      import('../../services/pdfService')
-        .then(({ renderPdfThumbnail, getPdfPageCount }) => {
-          renderPdfThumbnail(item.file).then((thumb) => {
-            if (thumb) {
-              setFiles((prev) =>
-                prev.map((pf) => (pf.id === item.id ? { ...pf, previewUrl: thumb } : pf))
-              );
-            }
-          });
+    if (!isImageInputTool) {
+      validFiles.forEach((item) => {
+        import('../../services/pdfService')
+          .then(({ renderPdfThumbnail, getPdfPageCount }) => {
+            renderPdfThumbnail(item.file).then((thumb) => {
+              if (thumb) {
+                setFiles((prev) =>
+                  prev.map((pf) => (pf.id === item.id ? { ...pf, previewUrl: thumb } : pf))
+                );
+              }
+            });
 
-          getPdfPageCount(item.file)
-            .then((pageCount) => {
-              setFiles((prev) =>
-                prev.map((pf) => (pf.id === item.id ? { ...pf, pageCount } : pf))
-              );
-            })
-            .catch(() => {});
-        })
-        .catch(() => {});
-    });
+            getPdfPageCount(item.file)
+              .then((pageCount) => {
+                setFiles((prev) =>
+                  prev.map((pf) => (pf.id === item.id ? { ...pf, pageCount } : pf))
+                );
+              })
+              .catch(() => {});
+          })
+          .catch(() => {});
+      });
+    }
 
     setErrorMessage('');
     setStatus('idle');
@@ -181,13 +227,14 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
     setErrorMessage('');
     setResult(null);
     setSplitRange('1');
+    setCompressGrayscale(false);
   };
 
   const handleProcess = async () => {
     if (files.length === 0) return;
     setStatus('processing');
     setProgress(25);
-    setProgressMsg('Reading PDF document(s)...');
+    setProgressMsg(isImageInputTool ? 'Reading image(s)...' : 'Reading PDF document(s)...');
     setErrorMessage('');
 
     try {
@@ -196,9 +243,15 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
         splitPdfFile,
         splitPdfAllPagesToZip,
         parsePageRanges,
+        compressPdfFile,
+        imagesToPdf,
+        pdfToJpgImages,
       } = await import('../../services/pdfService');
       let outputBlob: Blob;
       let outputName: string;
+      let savedPercentage: number | undefined;
+      let alreadyOptimized: boolean | undefined;
+      let pageImages: ProcessingResult['pageImages'];
       const originalTotalSize = files.reduce((acc, f) => acc + f.size, 0);
 
       if (tool.id === 'merge-pdf') {
@@ -210,22 +263,61 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
         const bytes = await mergePdfFiles(files.map((f) => f.file));
         outputBlob = new Blob([bytes.buffer as ArrayBuffer], { type: 'application/pdf' });
         outputName = 'SimplePDF_merged.pdf';
-      } else if (splitMode === 'all') {
-        setProgress(60);
-        setProgressMsg('Splitting every page into individual PDFs...');
-        outputBlob = await splitPdfAllPagesToZip(files[0].file);
+      } else if (tool.id === 'split-pdf') {
+        if (splitMode === 'all') {
+          setProgress(60);
+          setProgressMsg('Splitting every page into individual PDFs...');
+          outputBlob = await splitPdfAllPagesToZip(files[0].file);
+          const baseName = files[0].name.replace(/\.pdf$/i, '') || 'document';
+          outputName = `${baseName}_split_pages.zip`;
+        } else {
+          setProgress(60);
+          setProgressMsg('Extracting selected page ranges...');
+          const pages = parsePageRanges(splitRange, files[0].pageCount);
+          if (pages.length === 0) {
+            throw new Error('Please enter valid page numbers or ranges (e.g. 1-3, 5).');
+          }
+          const bytes = await splitPdfFile(files[0].file, pages);
+          outputBlob = new Blob([bytes.buffer as ArrayBuffer], { type: 'application/pdf' });
+          outputName = 'SimplePDF_split.pdf';
+        }
+      } else if (tool.id === 'compress-pdf') {
+        setProgress(20);
+        setProgressMsg('Analyzing PDF structure...');
+        const compressed = await compressPdfFile(files[0].file, compressMode, {
+          grayscale: compressGrayscale,
+          onProgress: ({ processed, total }) => {
+            if (total > 0) {
+              setProgress(20 + Math.round((processed / total) * 75));
+              setProgressMsg(`Optimizing images (${processed} / ${total})...`);
+            }
+          },
+        });
+        outputBlob = new Blob([compressed.bytes.buffer as ArrayBuffer], { type: 'application/pdf' });
         const baseName = files[0].name.replace(/\.pdf$/i, '') || 'document';
-        outputName = `${baseName}_split_pages.zip`;
+        outputName = `compressed-${baseName}.pdf`;
+        alreadyOptimized = compressed.alreadyOptimized;
+        savedPercentage =
+          !alreadyOptimized && originalTotalSize > 0
+            ? Math.max(0, Math.round(((originalTotalSize - outputBlob.size) / originalTotalSize) * 100))
+            : 0;
+      } else if (tool.id === 'jpg-to-pdf') {
+        setProgress(60);
+        setProgressMsg('Building PDF from images...');
+        const bytes = await imagesToPdf(
+          files.map((f) => f.file),
+          { pageSize, orientation }
+        );
+        outputBlob = new Blob([bytes.buffer as ArrayBuffer], { type: 'application/pdf' });
+        outputName = 'SimplePDF_images.pdf';
       } else {
         setProgress(60);
-        setProgressMsg('Extracting selected page ranges...');
-        const pages = parsePageRanges(splitRange, files[0].pageCount);
-        if (pages.length === 0) {
-          throw new Error('Please enter valid page numbers or ranges (e.g. 1-3, 5).');
-        }
-        const bytes = await splitPdfFile(files[0].file, pages);
-        outputBlob = new Blob([bytes.buffer as ArrayBuffer], { type: 'application/pdf' });
-        outputName = 'SimplePDF_split.pdf';
+        setProgressMsg('Rendering PDF pages to JPG...');
+        const rendered = await pdfToJpgImages(files[0].file, jpgQuality);
+        outputBlob = rendered.zipBlob;
+        pageImages = rendered.images;
+        const baseName = files[0].name.replace(/\.pdf$/i, '') || 'document';
+        outputName = `${baseName}_pages.zip`;
       }
 
       setProgress(100);
@@ -237,22 +329,22 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
         fileName: outputName,
         fileSize: outputBlob.size,
         originalTotalSize,
+        savedPercentage,
+        alreadyOptimized,
+        pageImages,
       });
       setStatus('completed');
     } catch (err) {
       const message =
-        err instanceof Error ? err.message : 'An error occurred while processing your PDF.';
+        err instanceof Error ? err.message : 'An error occurred while processing your file.';
       setErrorMessage(message);
       setStatus('error');
     }
   };
 
-  const otherTool = TOOLS.find((item) => item.id !== tool.id);
-  const otherToolName = otherTool
-    ? otherTool.id === 'merge-pdf'
-      ? t.mergeTool.name
-      : t.splitTool.name
-    : '';
+  const otherTools = TOOLS.filter((item) => item.id !== tool.id);
+  const otherTool = otherTools[0];
+  const otherToolName = otherTool ? getLocalizedTool(otherTool.id).name : '';
   const BackArrow = rtl ? ArrowRight : ArrowLeft;
   const NextArrow = rtl ? ArrowLeft : ArrowRight;
 
@@ -324,8 +416,8 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
               <input
                 ref={fileInputRef}
                 type="file"
-                multiple={tool.id === 'merge-pdf'}
-                accept=".pdf"
+                multiple={isMultiFileTool}
+                accept={isImageInputTool ? '.jpg,.jpeg,.png,image/jpeg,image/png' : '.pdf'}
                 className="hidden"
                 onChange={(e) => {
                   if (e.target.files) handleAddFiles(e.target.files);
@@ -339,14 +431,20 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
 
               <div className="space-y-1">
                 <span className="inline-block px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm sm:text-base shadow-md shadow-brand-500/20 transition-all">
-                  {tool.id === 'merge-pdf' ? t.selectPdfFiles : t.selectSinglePdf}
+                  {isImageInputTool
+                    ? t.selectImages
+                    : isMultiFileTool
+                      ? t.selectPdfFiles
+                      : t.selectSinglePdf}
                 </span>
                 <p className="text-xs sm:text-sm text-slate-500 pt-2">
-                  {tool.id === 'merge-pdf' ? t.dragDropFiles : t.dragDropFile}
+                  {isMultiFileTool ? t.dragDropFiles : t.dragDropFile}
                 </p>
               </div>
 
-              <div className="text-[11px] text-slate-400 font-medium">{t.supportedFormat}</div>
+              <div className="text-[11px] text-slate-400 font-medium">
+                {isImageInputTool ? t.supportedImageFormat : t.supportedFormat}
+              </div>
             </div>
           )}
 
@@ -364,13 +462,13 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {tool.id === 'merge-pdf' && (
+                  {isMultiFileTool && (
                     <>
                       <input
                         ref={fileInputRef}
                         type="file"
                         multiple
-                        accept=".pdf"
+                        accept={isImageInputTool ? '.jpg,.jpeg,.png,image/jpeg,image/png' : '.pdf'}
                         className="hidden"
                         onChange={(e) => {
                           if (e.target.files) handleAddFiles(e.target.files);
@@ -508,6 +606,136 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
                 </div>
               )}
 
+              {/* Compress PDF Mode Options */}
+              {tool.id === 'compress-pdf' && (
+                <div className="bg-slate-50/70 border border-slate-200 rounded-2xl p-5 space-y-4">
+                  <div className="text-xs font-bold text-slate-700">{t.compressModeLabel}</div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {(
+                      [
+                        { id: 'light', title: t.compressLight, desc: t.compressLightDesc },
+                        { id: 'balanced', title: t.compressBalanced, desc: t.compressBalancedDesc },
+                        { id: 'strong', title: t.compressStrong, desc: t.compressStrongDesc },
+                      ] as const
+                    ).map((lvl) => {
+                      const active = compressMode === lvl.id;
+                      return (
+                        <button
+                          key={lvl.id}
+                          type="button"
+                          onClick={() => setCompressMode(lvl.id)}
+                          className={`p-3.5 rounded-xl text-left border transition-all ${
+                            active
+                              ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
+                              : 'bg-white text-slate-800 border-slate-200 hover:border-brand-300'
+                          }`}
+                        >
+                          <div className="text-xs font-extrabold">{lvl.title}</div>
+                          <div
+                            className={`text-[11px] mt-1 leading-snug ${
+                              active ? 'text-rose-100' : 'text-slate-500'
+                            }`}
+                          >
+                            {lvl.desc}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {compressMode === 'strong' && (
+                    <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer pt-1">
+                      <input
+                        type="checkbox"
+                        checked={compressGrayscale}
+                        onChange={(e) => setCompressGrayscale(e.target.checked)}
+                        className="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+                      />
+                      <span>{t.compressGrayscaleLabel}</span>
+                    </label>
+                  )}
+                </div>
+              )}
+
+              {/* JPG to PDF Page Size & Orientation Options */}
+              {tool.id === 'jpg-to-pdf' && (
+                <div className="bg-slate-50/70 border border-slate-200 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <div className="text-xs font-bold text-slate-700">{t.pageSizeLabel}</div>
+                    <div className="flex flex-wrap gap-2">
+                      {(['a4', 'letter', 'fit'] as const).map((sz) => (
+                        <button
+                          key={sz}
+                          type="button"
+                          onClick={() => setPageSize(sz)}
+                          className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                            pageSize === sz
+                              ? 'bg-brand-600 text-white border-brand-600'
+                              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                          }`}
+                        >
+                          {sz === 'a4' ? 'A4' : sz === 'letter' ? 'Letter' : t.pageSizeFit}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="text-xs font-bold text-slate-700">{t.orientationLabel}</div>
+                    <div className="flex flex-wrap gap-2">
+                      {(['auto', 'portrait', 'landscape'] as const).map((ori) => (
+                        <button
+                          key={ori}
+                          type="button"
+                          onClick={() => setOrientation(ori)}
+                          className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                            orientation === ori
+                              ? 'bg-brand-600 text-white border-brand-600'
+                              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                          }`}
+                        >
+                          {ori === 'auto'
+                            ? t.orientationAuto
+                            : ori === 'portrait'
+                              ? t.orientationPortrait
+                              : t.orientationLandscape}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* PDF to JPG Quality Options */}
+              {tool.id === 'pdf-to-jpg' && (
+                <div className="bg-slate-50/70 border border-slate-200 rounded-2xl p-5 space-y-3">
+                  <div className="text-xs font-bold text-slate-700">{t.jpgQualityLabel}</div>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setJpgQuality('standard')}
+                      className={`px-4 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                        jpgQuality === 'standard'
+                          ? 'bg-brand-600 text-white border-brand-600'
+                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                      }`}
+                    >
+                      {t.jpgQualityStandard}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setJpgQuality('high')}
+                      className={`px-4 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                        jpgQuality === 'high'
+                          ? 'bg-brand-600 text-white border-brand-600'
+                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                      }`}
+                    >
+                      {t.jpgQualityHigh}
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {/* Merge Helper Hint */}
               {tool.id === 'merge-pdf' && files.length < 2 && (
                 <p className="text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
@@ -574,6 +802,23 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
                 </p>
               </div>
 
+              {tool.id === 'compress-pdf' && (
+                <div className="max-w-md mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                  {result.alreadyOptimized ? (
+                    <p className="text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5">
+                      {t.alreadyOptimizedMsg}
+                    </p>
+                  ) : (
+                    <p className="text-sm sm:text-base font-extrabold text-slate-900">
+                      {formatSize(result.originalTotalSize)} → {formatSize(result.fileSize)}{' '}
+                      <span className="text-emerald-600">
+                        ({result.savedPercentage ?? 0}% {t.smallerLabel})
+                      </span>
+                    </p>
+                  )}
+                </div>
+              )}
+
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                 <a
                   href={result.downloadUrl}
@@ -581,7 +826,13 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-base shadow-md shadow-brand-500/20 transition-all"
                 >
                   <Download className="w-5 h-5" />
-                  <span>{result.fileName.endsWith('.zip') ? t.downloadZip : t.downloadPdf}</span>
+                  <span>
+                    {tool.id === 'pdf-to-jpg'
+                      ? t.downloadAllZip
+                      : result.fileName.endsWith('.zip')
+                        ? t.downloadZip
+                        : t.downloadPdf}
+                  </span>
                 </a>
 
                 <button
@@ -592,6 +843,33 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
                   <span>{t.processAnother}</span>
                 </button>
               </div>
+
+              {tool.id === 'pdf-to-jpg' && result.pageImages && result.pageImages.length > 0 && (
+                <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-left">
+                  {result.pageImages.map((img) => (
+                    <div
+                      key={img.pageNum}
+                      className="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-col justify-between gap-3"
+                    >
+                      <img
+                        src={img.dataUrl}
+                        alt={`Page ${img.pageNum}`}
+                        className="w-full h-44 object-contain rounded-xl bg-white border border-slate-200"
+                      />
+                      <a
+                        href={img.dataUrl}
+                        download={img.fileName}
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-brand-400 hover:text-brand-600 text-xs font-bold text-slate-700 transition-colors"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>
+                          {t.downloadPageLabel} {img.pageNum}
+                        </span>
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
@@ -617,21 +895,22 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
           )}
         </div>
 
-        {/* In-content cross-link */}
-        {otherTool && (
-          <div className="text-center text-xs sm:text-sm text-slate-500">
+        {/* In-content cross-links */}
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-500">
+          {otherTools.map((ot) => (
             <AppLink
-              to={formatLocalizedPath(otherTool.path, currentLang)}
+              key={ot.id}
+              to={formatLocalizedPath(ot.path, currentLang)}
               onNavigate={onNavigate}
               className="inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700 hover:underline"
             >
               <span>
-                {t.switchTo} {otherToolName}
+                {t.switchTo} {getLocalizedTool(ot.id).name}
               </span>
               <NextArrow className="w-3.5 h-3.5" />
             </AppLink>
-          </div>
-        )}
+          ))}
+        </div>
 
         {/* SEO & Educational Guide Section */}
         <section aria-label={`${localizedTool.name} Guide`} className="space-y-8">
@@ -640,25 +919,27 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({ tool, currentLang,
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               {localizedTool.whatItDoes}
             </p>
-            <figure className="pt-2">
-              <img
-                src={
-                  tool.id === 'merge-pdf'
-                    ? '/images/merge-pdf-tool.webp'
-                    : '/images/split-pdf-tool.webp'
-                }
-                alt={
-                  tool.id === 'merge-pdf'
-                    ? `${localizedTool.name} — Online PDF merger tool interface`
-                    : `${localizedTool.name} — Online PDF splitter interface`
-                }
-                width={1200}
-                height={760}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto rounded-2xl border border-slate-200 shadow-2xs"
-              />
-            </figure>
+            {(tool.id === 'merge-pdf' || tool.id === 'split-pdf') && (
+              <figure className="pt-2">
+                <img
+                  src={
+                    tool.id === 'merge-pdf'
+                      ? '/images/merge-pdf-tool.webp'
+                      : '/images/split-pdf-tool.webp'
+                  }
+                  alt={
+                    tool.id === 'merge-pdf'
+                      ? `${localizedTool.name} — Online PDF merger tool interface`
+                      : `${localizedTool.name} — Online PDF splitter interface`
+                  }
+                  width={1200}
+                  height={760}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto rounded-2xl border border-slate-200 shadow-2xs"
+                />
+              </figure>
+            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
