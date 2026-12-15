@@ -23,7 +23,7 @@ export const ES: TranslationSet = {
   navAbout: 'Nosotros',
   navContact: 'Contacto',
   footerTagline:
-    'Herramientas gratuitas, rápidas y 100% privadas en tu navegador para unir y dividir PDF. Tus archivos nunca salen de tu dispositivo.',
+    'Herramientas PDF gratuitas — une, divide, comprime y convierte PDFs 100% en tu navegador. Tus archivos nunca salen de tu dispositivo.',
   footerToolsHeading: 'Herramientas PDF',
   footerLegalHeading: 'Empresa y Legal',
   footerHowToMerge: 'Cómo Unir PDF',

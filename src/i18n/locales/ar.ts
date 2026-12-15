@@ -22,7 +22,7 @@ export const AR: TranslationSet = {
   navAbout: 'من نحن',
   navContact: 'اتصل بنا',
   footerTagline:
-    'أدوات مجانية وسريعة لدمج وتقسيم ملفات PDF داخل المتصفح بخصوصية تامة 100%. لا تغادر ملفاتك جهازك أبداً.',
+    'أدوات PDF مجانية — دمج وتقسيم وضغط وتحويل ملفات PDF 100% داخل متصفحك. لا تغادر ملفاتك جهازك أبداً.',
   footerToolsHeading: 'أدوات PDF',
   footerLegalHeading: 'الشركة والصفحات القانونية',
   footerHowToMerge: 'كيفية دمج PDF',

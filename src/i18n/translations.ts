@@ -162,7 +162,7 @@ const EN: TranslationSet = {
   navAbout: 'About',
   navContact: 'Contact',
   footerTagline:
-    'Free, fast, and 100% private in-browser Merge PDF and Split PDF tools. Your files never leave your device.',
+    'Free PDF tools — merge, split, compress, and convert PDFs 100% in your browser. Your files never leave your device.',
   footerToolsHeading: 'PDF Tools',
   footerLegalHeading: 'Company & Legal',
   footerHowToMerge: 'How to Merge PDF',

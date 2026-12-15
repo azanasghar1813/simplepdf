@@ -22,7 +22,7 @@ export const PT: TranslationSet = {
   navAbout: 'Sobre',
   navContact: 'Contato',
   footerTagline:
-    'Ferramentas gratuitas, rápidas e 100% privadas no navegador para juntar e dividir PDF. Seus arquivos nunca saem do seu dispositivo.',
+    'Ferramentas PDF gratuitas — junte, divida, comprima e converta PDFs 100% no navegador. Seus arquivos nunca saem do seu dispositivo.',
   footerToolsHeading: 'Ferramentas PDF',
   footerLegalHeading: 'Empresa e Legal',
   footerHowToMerge: 'Como Juntar PDF',

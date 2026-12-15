@@ -1,13 +1,17 @@
 # SimplePDF
 
-> SimplePDF is a free online PDF tool for merging and splitting PDF
-> files. Everything runs 100% locally in the browser — files are never
-> uploaded to a server. No sign-up, no watermarks.
+> SimplePDF is a free online PDF toolset for merging, splitting,
+> compressing, and converting PDF files. Everything runs 100% locally
+> in the browser — files are never uploaded to a server. No sign-up,
+> no watermarks.
 
 ## Tools
 
 - [Merge PDF](https://simplepdf.me/merge-pdf): Combine multiple PDF files into one document, with page reordering.
 - [Split PDF](https://simplepdf.me/split-pdf): Extract specific page ranges or split every page into separate PDFs in a ZIP archive.
+- [Compress PDF](https://simplepdf.me/compress-pdf): Reduce PDF file size in your browser without uploading documents.
+- [JPG to PDF](https://simplepdf.me/jpg-to-pdf): Convert JPG and PNG images into a single combined PDF with page ordering.
+- [PDF to JPG](https://simplepdf.me/pdf-to-jpg): Render every PDF page as a JPG image and download individually or as a ZIP.
 
 ## Guides
 

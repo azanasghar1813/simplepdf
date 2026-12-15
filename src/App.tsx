@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Analytics } from '@vercel/analytics/react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { HomePage } from './components/home/HomePage';
@@ -108,7 +107,6 @@ export default function App({ initialPath }: AppProps) {
 
       <Footer currentLang={lang} onNavigate={navigateTo} />
       <CookieConsent currentLang={lang} onNavigate={navigateTo} />
-      <Analytics />
     </div>
   );
 }

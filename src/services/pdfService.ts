@@ -7,102 +7,24 @@ import {
   type CompressionProgress,
 } from './pdfCompressCore';
 
-declare global {
-  interface Window {
-    pdfjsLib?: {
-      GlobalWorkerOptions: { workerSrc: string };
-      getDocument: (params: { data: ArrayBuffer }) => {
-        promise: Promise<{
-          numPages: number;
-          getPage: (pageNum: number) => Promise<{
-            getViewport: (opts: { scale: number }) => { width: number; height: number };
-            render: (opts: {
-              canvasContext: CanvasRenderingContext2D;
-              viewport: { width: number; height: number };
-            }) => {
-              promise: Promise<void>;
-            };
-          }>;
-        }>;
-      };
-    };
+let pdfJsPromise: Promise<typeof import('pdfjs-dist')> | null = null;
+
+async function getPdfJs(): Promise<typeof import('pdfjs-dist')> {
+  if (!pdfJsPromise) {
+    pdfJsPromise = Promise.all([
+      import('pdfjs-dist'),
+      import('pdfjs-dist/build/pdf.worker.min.js?url'),
+    ])
+      .then(([pdfjsLib, workerModule]) => {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = workerModule.default;
+        return pdfjsLib;
+      })
+      .catch((err) => {
+        pdfJsPromise = null;
+        throw err;
+      });
   }
-}
-
-let pdfJsLoadPromise: Promise<void> | null = null;
-let pdfWorkerBlobUrl: string | null = null;
-
-const PDFJS_SOURCES = [
-  {
-    lib: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
-    worker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
-  },
-  {
-    lib: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
-    worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',
-  },
-];
-
-function loadScriptWithFallback(urls: string[]): Promise<void> {
-  return urls.reduce<Promise<void>>(
-    (chain, url) =>
-      chain.catch(
-        () =>
-          new Promise<void>((resolve, reject) => {
-            const script = document.createElement('script');
-            script.src = url;
-            script.async = true;
-            script.onload = () => resolve();
-            script.onerror = () => reject(new Error(`Failed to load ${url}`));
-            document.head.appendChild(script);
-          })
-      ),
-    Promise.reject(new Error('No script URLs'))
-  );
-}
-
-async function resolveSameOriginWorkerUrl(): Promise<string> {
-  if (pdfWorkerBlobUrl) return pdfWorkerBlobUrl;
-
-  for (const src of PDFJS_SOURCES) {
-    try {
-      const res = await fetch(src.worker, { mode: 'cors' });
-      if (res.ok) {
-        const code = await res.text();
-        pdfWorkerBlobUrl = URL.createObjectURL(
-          new Blob([code], { type: 'application/javascript' })
-        );
-        return pdfWorkerBlobUrl;
-      }
-    } catch {
-      // Try next CDN source
-    }
-  }
-
-  return PDFJS_SOURCES[0].worker;
-}
-
-function ensurePdfJsLoaded(): Promise<void> {
-  if (window.pdfjsLib && pdfWorkerBlobUrl) return Promise.resolve();
-  if (pdfJsLoadPromise) return pdfJsLoadPromise;
-
-  pdfJsLoadPromise = (async () => {
-    try {
-      if (!window.pdfjsLib) {
-        await loadScriptWithFallback(PDFJS_SOURCES.map((s) => s.lib));
-      }
-      if (!window.pdfjsLib) {
-        throw new Error('PDF rendering engine could not be initialized.');
-      }
-      const workerUrl = await resolveSameOriginWorkerUrl();
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
-    } catch (err) {
-      pdfJsLoadPromise = null;
-      throw err;
-    }
-  })();
-
-  return pdfJsLoadPromise;
+  return pdfJsPromise;
 }
 
 /**
@@ -381,13 +303,10 @@ export async function pdfToJpgImages(
   file: File,
   quality: 'standard' | 'high' = 'high'
 ): Promise<{ images: RenderedPageImage[]; zipBlob: Blob }> {
-  await ensurePdfJsLoaded();
-  if (!window.pdfjsLib) {
-    throw new Error('PDF rendering engine could not be loaded.');
-  }
+  const pdfjsLib = await getPdfJs();
 
   const arrayBuffer = await file.arrayBuffer();
-  const loadingTask = window.pdfjsLib.getDocument({ data: arrayBuffer });
+  const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
   const pdfDoc = await loadingTask.promise;
   const totalPages = pdfDoc.numPages;
 
@@ -442,10 +361,9 @@ export async function renderPdfThumbnail(
   pageNum: number = 1
 ): Promise<string> {
   try {
-    await ensurePdfJsLoaded();
-    if (!window.pdfjsLib) return '';
+    const pdfjsLib = await getPdfJs();
     const arrayBuffer = await file.arrayBuffer();
-    const loadingTask = window.pdfjsLib.getDocument({ data: arrayBuffer });
+    const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
     const pdfDoc = await loadingTask.promise;
     const page = await pdfDoc.getPage(pageNum);
     const viewport = page.getViewport({ scale: 0.35 });

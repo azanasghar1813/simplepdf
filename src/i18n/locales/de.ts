@@ -21,7 +21,7 @@ export const DE: TranslationSet = {
   navAbout: 'Über uns',
   navContact: 'Kontakt',
   footerTagline:
-    'Kostenlose, schnelle und 100% private Browser-Tools zum Zusammenfügen und Teilen von PDFs. Ihre Dateien verlassen niemals Ihr Gerät.',
+    'Kostenlose PDF-Tools — PDFs zusammenfügen, teilen, komprimieren und umwandeln, 100% im Browser. Ihre Dateien verlassen niemals Ihr Gerät.',
   footerToolsHeading: 'PDF-Tools',
   footerLegalHeading: 'Unternehmen & Rechtliches',
   footerHowToMerge: 'PDF zusammenfügen Anleitung',

@@ -23,7 +23,7 @@ export const UR: TranslationSet = {
   navAbout: 'ہمارے بارے میں',
   navContact: 'رابطہ کریں',
   footerTagline:
-    'مفت، تیز اور 100% محفوظ براؤزر پر مبنی Merge PDF اور Split PDF ٹولز۔ آپ کی فائلیں کبھی آپ کے ڈیوائس سے باہر نہیں جاتیں۔',
+    'مفت PDF ٹولز — مرج، اسپلٹ، کمپریس اور کنورٹ کریں 100% اپنے براؤزر میں۔ آپ کی فائلیں کبھی آپ کے ڈیوائس سے باہر نہیں جاتیں۔',
   footerToolsHeading: 'PDF ٹولز',
   footerLegalHeading: 'کمپنی اور قانونی صفحات',
   footerHowToMerge: 'PDF ضم کرنے کا طریقہ',

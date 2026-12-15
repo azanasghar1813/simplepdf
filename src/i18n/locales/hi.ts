@@ -22,7 +22,7 @@ export const HI: TranslationSet = {
   navAbout: 'हमारे बारे में',
   navContact: 'संपर्क करें',
   footerTagline:
-    'ब्राउज़र में चलने वाले मुफ़्त, तेज़ और 100% सुरक्षित Merge PDF और Split PDF टूल। आपकी फ़ाइलें कभी आपके डिवाइस से बाहर नहीं जातीं।',
+    'मुफ़्त PDF टूल्स — मर्ज, स्प्लिट, कम्प्रेस और कन्वर्ट करें 100% अपने ब्राउज़र में। आपकी फ़ाइलें कभी आपके डिवाइस से बाहर नहीं जातीं।',
   footerToolsHeading: 'PDF टूल्स',
   footerLegalHeading: 'कंपनी और कानूनी',
   footerHowToMerge: 'PDF मर्ज कैसे करें',

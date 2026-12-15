@@ -22,7 +22,7 @@ export const FR: TranslationSet = {
   navAbout: 'À propos',
   navContact: 'Contact',
   footerTagline:
-    'Outils gratuits, rapides et 100% privés dans votre navigateur pour fusionner et diviser des PDF. Vos fichiers ne quittent jamais votre appareil.',
+    'Outils PDF gratuits — fusionnez, divisez, compressez et convertissez vos PDF 100% dans votre navigateur. Vos fichiers ne quittent jamais votre appareil.',
   footerToolsHeading: 'Outils PDF',
   footerLegalHeading: 'Entreprise & Mentions',
   footerHowToMerge: 'Comment Fusionner PDF',
