@@ -140,7 +140,7 @@ Want to explore the source code or run SimplePDF on your own machine?
 **1. Clone the repository**
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/azanasghar1813/simplepdf.git
 ```
 
 **2. Navigate to the project directory**
