@@ -19,6 +19,7 @@ import { TOOLS } from './data/tools';
 import { BLOG_POSTS } from './data/blogPosts';
 import { parsePath, formatLocalizedPath } from './utils/url';
 import { isRTL } from './i18n/languages';
+import { monitorPage } from './analytics';
 
 interface AppProps {
   initialPath?: string;
@@ -47,6 +48,7 @@ export default function App({ initialPath }: AppProps) {
   };
 
   const { lang, cleanPath } = parsePath(currentPath);
+  useEffect(() => monitorPage(currentPath), [currentPath]);
   const rtl = isRTL(lang);
   const currentTool = TOOLS.find((t) => t.path === cleanPath);
   const isBlogPost = cleanPath.startsWith('/blog/') && cleanPath.length > 6;

@@ -1,0 +1,30 @@
+﻿name: SEO
+on:
+  push:
+    branches: [main, master]
+    paths: ['src/**', 'public/**', 'scripts/**', 'index.html', 'package*.json', 'vite.config.ts', 'vercel.json', '.github/workflows/seo.yml']
+  schedule:
+    - cron: '37 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seo-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - if: github.event_name != 'schedule'
+        run: |
+          npm ci
+          node scripts/check-analytics.mjs
+          npm run build
+          node scripts/audit.mjs
+      - if: github.event_name != 'push'
+        run: node scripts/audit.mjs --live

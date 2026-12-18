@@ -40,7 +40,8 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ tool, blogPost, currentPath })
     upsertMeta('name', 'description', seo.description);
     upsertMeta('name', 'keywords', seo.keywords.join(', '));
     upsertMeta('name', 'robots', seo.robots);
-    upsertLink('canonical', seo.canonicalUrl);
+    if (seo.isNotFound) document.querySelector('link[rel="canonical"]')?.remove();
+    else upsertLink('canonical', seo.canonicalUrl);
 
     upsertMeta('property', 'og:title', seo.title);
     upsertMeta('property', 'og:description', seo.description);

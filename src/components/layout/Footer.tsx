@@ -4,6 +4,7 @@ import { SITE_CONFIG } from '../../config/site';
 import { AppLink } from '../common/AppLink';
 import { getTranslations } from '../../i18n/translations';
 import { formatLocalizedPath } from '../../utils/url';
+import { getPublishedLanguages } from '../../i18n/languages';
 
 interface FooterProps {
   currentLang: string;
@@ -29,6 +30,14 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onNavigate }) => {
               </span>
             </AppLink>
             <p className="text-xs text-slate-500 leading-relaxed max-w-xs">{t.footerTagline}</p>
+            <nav aria-label="Languages" className="flex flex-wrap gap-x-3 gap-y-2 text-sm text-slate-600">
+              {getPublishedLanguages().map(({ code, nativeName }) => (
+                <AppLink key={code} to={formatLocalizedPath('/', code)} onNavigate={onNavigate}
+                  className="hover:underline hover:text-brand-600">
+                  <span lang={code} dir="auto">{nativeName}</span>
+                </AppLink>
+              ))}
+            </nav>
           </div>
 
           <div className="space-y-2.5">

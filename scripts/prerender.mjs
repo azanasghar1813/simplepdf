@@ -50,7 +50,7 @@ function injectRouteMeta(template, seo, appHtml) {
   );
   out = out.replace(
     /<link\s+rel="canonical"[\s\S]*?\/>/i,
-    `<link rel="canonical" href="${escapeHtml(seo.canonicalUrl)}" />`
+    seo.isNotFound ? '' : `<link rel="canonical" href="${escapeHtml(seo.canonicalUrl)}" />`
   );
   out = out.replace(
     /<meta\s+property="og:locale"[\s\S]*?\/>/i,

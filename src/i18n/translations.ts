@@ -139,9 +139,9 @@ export interface TranslationSet {
 }
 
 const EN: TranslationSet = {
-  siteTitle: 'SimplePDF — Merge & Split PDF Online Free (100% Private)',
+  siteTitle: 'Free PDF Tools – Merge, Split & Compress PDFs | SimplePDF',
   siteDescription:
-    'Merge multiple PDF files or split PDF pages online for free. 100% private in-browser processing with zero server uploads, no watermarks, and instant download.',
+    'Merge, split or compress PDFs and convert between JPG and PDF for free. Files stay in your browser. No uploads, watermarks or sign-up required.',
   siteKeywords: [
     'merge pdf',
     'split pdf',
